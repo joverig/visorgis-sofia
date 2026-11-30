@@ -1,3 +1,4 @@
+/*! WayFar · © 2026 joverig. Todos los derechos reservados. Prohibida su copia, modificación o reutilización sin autorización escrita. */
 /* Comer en Sofía · restaurantes, bares y desayunos recomendados, qué pedir, distancia desde el usuario y enlace a Google Maps */
 (function () {
   'use strict';
@@ -48,7 +49,7 @@
   function estiloEtq(f, res) {
     const r = f.get('r'), sel = estado.sel === r;
     if (!pasa(r) || (!sel && Math.log2(156543.03392804097 / res) < 15)) return null;
-    return new S.Style({ text: new S.Text({ text: r.nombre, offsetY: -20, font: '600 12px "Manrope", sans-serif', fill: new S.Fill({ color: sel ? '#a8322a' : '#22262c' }), stroke: new S.Stroke({ color: '#fffaf1', width: 4 }) }), zIndex: sel ? 21 : 11 });
+    return new S.Style({ text: new S.Text({ text: r.nombre, offsetY: -20, font: '600 12px Inter, sans-serif', fill: new S.Fill({ color: sel ? '#a8322a' : '#22262c' }), stroke: new S.Stroke({ color: '#fffaf1', width: 4 }) }), zIndex: sel ? 21 : 11 });
   }
   function crearMapa() {
     view = new ol.View({ center: ol.proj.fromLonLat([23.324, 42.693]), zoom: 14.5, minZoom: SofiaComun.ZOOM_MIN, maxZoom: 19 });

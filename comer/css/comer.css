@@ -1,3 +1,4 @@
+/*! WayFar · © 2026 joverig. Todos los derechos reservados. Prohibida su copia, modificación o reutilización sin autorización escrita. */
 /* Comer en Sofía: se apoya en el estilo de Viajando y añade la ficha de restaurante */
 .activar-gps { border: 1px solid var(--linea); background: #fffaf1; color: var(--tinta); border-radius: 16px; padding: 6px 13px; font: 600 13px inherit; font-family: inherit; cursor: pointer; margin-bottom: 8px; }
 .activar-gps:hover { border-color: var(--carmesi); color: var(--carmesi); }
@@ -7,7 +8,7 @@
 .foto { height: 130px; border-radius: 12px; margin: 6px 0 10px; display: grid; place-items: center;
   background: radial-gradient(circle at 30% 30%, #f1e3c6, #e3cfa8 60%, #d7bf93); position: relative; overflow: hidden; }
 .foto svg { width: 84px; height: 84px; opacity: .75; }
-.foto .letra { position: absolute; right: 12px; bottom: 6px; font: 700 34px "Cormorant Garamond", Georgia, serif; color: rgba(122, 31, 25, .35); }
+.foto .letra { position: absolute; right: 12px; bottom: 6px; font: 700 34px Fraunces, Georgia, serif; color: rgba(122, 31, 25, .35); }
 .datos-rest { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 14px; color: var(--suave); margin-bottom: 8px; }
 .datos-rest .nota { font-weight: 700; color: var(--tinta); }
 .datos-rest .nota b { color: var(--oro); }

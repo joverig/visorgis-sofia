@@ -1,3 +1,4 @@
+/*! WayFar · © 2026 joverig. Todos los derechos reservados. Prohibida su copia, modificación o reutilización sin autorización escrita. */
 /* Itinerario · el plan día a día (4-8 de diciembre): paradas y caminos con narración, mapa del día
    (Sofía y Plovdiv), lugares visitados compartidos con Explora Sofía (OpenLayers UMD) */
 (function () {
@@ -6,7 +7,7 @@
   const S = ol.style;
   const V = SofiaComun.visitados;
   const esMovil = () => window.matchMedia('(max-width: 760px)').matches;
-  const fuente = (peso, px, extra) => (extra ? extra + ' ' : '') + peso + ' ' + px + 'px "Manrope", "Segoe UI", sans-serif';
+  const fuente = (peso, px, extra) => (extra ? extra + ' ' : '') + peso + ' ' + px + 'px Inter, "Segoe UI", sans-serif';
   const MODOS = {
     pie: { nombre: 'A pie', icono: '🚶', color: 'rgba(110,56,40,.82)', dash: [0.1, 7], gm: 'walking' },
     taxi: { nombre: 'En taxi', icono: '🚕', color: '#5c6f8a', dash: [10, 7], gm: 'driving' },
@@ -322,6 +323,7 @@
     $('d-lema').textContent = d.lema;
     const intro = $('d-intro'); intro.innerHTML = '';
     d.intro.forEach((t) => { const el = document.createElement('p'); el.textContent = t; intro.appendChild(el); });
+    SofiaComun.resaltar(intro);
     document.body.classList.remove('historia-abierta');
     if (narrador) narrador.preparar($('d-narrar'), d.audio);
     const z = zonasDe(d);
@@ -341,7 +343,7 @@
         const vis = !NO_VISITABLES.has(p.lugar) && V.tiene(p.lugar);
         const tipo = tipoParada(p);
         li.className = 'parada' + (vis ? ' hecho' : '') + ' ' + tipo + (p.descanso ? ' descanso' : '');
-        li.innerHTML = '<span class="num"></span><span><span class="hora"></span><b></b><small></small><span class="marcas"></span></span>';
+        li.innerHTML = '<span class="num"></span><span><span class="hora"></span><b></b><small></small><span class="marcas"></span></span><span class="ver" aria-hidden="true">Ver ›</span>';
         if (tipo === 'comida' && !vis) li.querySelector('.num').innerHTML = svgComida(30);
         else li.querySelector('.num').textContent = vis ? '✓' : GLIFO[p.lugar] || p.n;
         li.querySelector('.hora').textContent = p.hora;
@@ -351,7 +353,7 @@
       } else {
         const m = MODOS[p.modo];
         li.className = 'tramo modo-' + p.modo;
-        li.innerHTML = '<span class="ico"></span><span class="txt"></span><span class="t"></span>';
+        li.innerHTML = '<span class="ico"></span><span class="txt"></span><span class="t"></span><span class="ver" aria-hidden="true">Ver ›</span>';
         li.querySelector('.ico').textContent = m.icono;
         li.querySelector('.txt').textContent = p.titulo;
         const t = li.querySelector('.t');
@@ -420,6 +422,7 @@
     }
     const tx = $('p-texto'); tx.innerHTML = '';
     p.texto.forEach((t) => { const el = document.createElement('p'); el.textContent = t; tx.appendChild(el); });
+    SofiaComun.resaltar(tx, p.explora || p.comer);
     $('p-narrar').hidden = !p.audio;
     if (narrador && p.audio) narrador.preparar($('p-narrar'), p.audio);
     // Visitado (compartido con Explora)

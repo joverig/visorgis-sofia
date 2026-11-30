@@ -1,3 +1,4 @@
+/*! WayFar · © 2026 joverig. Todos los derechos reservados. Prohibida su copia, modificación o reutilización sin autorización escrita. */
 /* Explora Sofía · lugares (principales y secundarios), red de rutas a pie en los dos sentidos,
    lugares visitados y posición GPS (OpenLayers UMD) */
 (function () {
@@ -41,7 +42,7 @@
   const zoomDe = (res) => Math.log2(156543.03392804097 / res);
 
   const S = ol.style;
-  const fuente = (peso, px, extra) => (extra ? extra + ' ' : '') + peso + ' ' + px + 'px "Manrope", "Segoe UI", sans-serif';
+  const fuente = (peso, px, extra) => (extra ? extra + ' ' : '') + peso + ' ' + px + 'px Inter, "Segoe UI", sans-serif';
 
   /* ---------- estilos de lugares ---------- */
   const cacheP = {}, cacheE = {};
@@ -412,6 +413,7 @@
     SofiaComun.enItinerario('explora').then((m) => { if (estado.punto === p) SofiaComun.chipsItinerario($('f-itin'), m[p.id]); });
     const h = $('f-historia'); h.innerHTML = '';
     (p.historia || []).forEach((t) => { const el = document.createElement('p'); el.textContent = t; h.appendChild(el); });
+    SofiaComun.resaltar(h, p.id);
     pintarDistanciaYo();
     pintarRutas(p);
     if (narrador) narrador.preparar($('narrar'), p.id);
@@ -484,6 +486,7 @@
     $('r-dist').textContent = (r.tipo === 'transporte' ? 'a ' : 'andando · ') + txtDist(r.distancia);
     const t = $('r-texto'); t.innerHTML = '';
     s.descripcion.forEach((x) => { const el = document.createElement('p'); el.textContent = x; t.appendChild(el); });
+    SofiaComun.resaltar(t);
     const ulp = $('r-paradas'); ulp.innerHTML = '';
     s.paradas.forEach((p) => {
       const li = document.createElement('li');

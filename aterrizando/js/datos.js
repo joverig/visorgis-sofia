@@ -1,3 +1,4 @@
+/*! WayFar · © 2026 joverig. Todos los derechos reservados. Prohibida su copia, modificación o reutilización sin autorización escrita. */
 /* Aterrizando · datos del viaje (sin nombres ni números de reserva) */
 window.ATERRIZA = {
   casa: { nombre: 'La casa', direccion: 'ulitsa Sredna Gora 16, 1303 Sofía (barrio de Vazrazhdane)', coord: [23.31025, 42.69675] },

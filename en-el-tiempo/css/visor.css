@@ -1,3 +1,4 @@
+/*! WayFar · © 2026 joverig. Todos los derechos reservados. Prohibida su copia, modificación o reutilización sin autorización escrita. */
 :root {
   --bg: rgba(22, 20, 18, 0.86);
   --txt: #f3ede3;
@@ -234,7 +235,7 @@ html, body { height: 100%; height: 100dvh; }
   --acento: #a8322a;
   --oro: #b8862b;
   --linea: #ddd3c2;
-  font-family: "Manrope", "Segoe UI", system-ui, sans-serif;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
 }
 html, body { background: #e9e2d4; }
 #mapa { background: #cfc6b5; }
@@ -242,7 +243,7 @@ html, body { background: #e9e2d4; }
 .ver-hoy .capa-fondo, .transparente .capa-fondo { filter: none; }
 
 .cabecera, .panel { box-shadow: 0 6px 24px rgba(40, 30, 20, .22); border: 1px solid rgba(168, 50, 42, .12); }
-.cabecera h1, .panel h2, .anio { font-family: "Cormorant Garamond", Georgia, serif; }
+.cabecera h1, .panel h2, .anio { font-family: Fraunces, Georgia, serif; }
 .cabecera h1 { font-size: 21px; font-weight: 700; color: var(--txt); }
 .cabecera h1 .cir { color: var(--oro); font-weight: 600; margin-right: 6px; letter-spacing: .5px; }
 .cabecera h1 span:not(.cir) { color: var(--acento); }

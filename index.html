@@ -2,17 +2,20 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <meta name="copyright" content="© 2026 joverig · WayFar. Todos los derechos reservados.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#a8322a">
-  <meta name="description" content="Sofía, Bulgaria: aplicaciones para descubrir su historia y recorrerla a pie.">
-  <title>Sofía · Portal</title>
+  <meta name="description" content="WayFar · Sofía, Bulgaria: el viaje, los lugares, dónde comer y la historia de la ciudad.">
+  <title>WayFar · Sofía</title>
+  <link rel="icon" href="comun/wayfar.svg?v=202612010045" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap">
   <script>
     // Recarga si el navegador tiene un portal antiguo en caché (version.txt cambia en cada publicación)
     (function () {
-      var VERSION = '202611250130';
+      var VERSION = '?v=202612010045'.slice(3);
       if (location.protocol.indexOf('http') !== 0) return;
       fetch('version.txt', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
         v = (v || '').trim();
@@ -24,90 +27,136 @@
     })();
   </script>
   <style>
-    :root { --papel: #f6f1e7; --fondo: #e9e2d4; --tinta: #22262c; --suave: #6b6458; --carmesi: #a8322a; --oro: #b8862b; --turquesa: #2f7f86; --linea: #ddd3c2; }
+    :root { --papel: #f7f3eb; --fondo: #ece6da; --tinta: #1f2329; --suave: #625c52; --carmesi: #a8322a; --oro: #b8862b; --turquesa: #2f7f86; --linea: #ddd3c2;
+      --titulo: Fraunces, Georgia, serif; --texto: Inter, "Segoe UI", system-ui, sans-serif; }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: Manrope, "Segoe UI", system-ui, sans-serif; }
+    body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: var(--texto); -webkit-font-smoothing: antialiased; }
+    button { font: inherit; color: inherit; }
     /* Cabecera con la catedral de Alejandro Nevski fundida con el papel */
-    .cabecera { position: relative; min-height: min(72vh, 620px); display: flex; flex-direction: column; justify-content: flex-end;
-      align-items: center; text-align: center; padding: 90px 20px 150px; color: #fffaf1; overflow: hidden; isolation: isolate; }
+    .cabecera { position: relative; min-height: min(62vh, 560px); display: flex; flex-direction: column; justify-content: flex-end;
+      align-items: center; text-align: center; padding: 80px 20px 130px; color: #fffaf1; overflow: hidden; isolation: isolate; }
     .cabecera .foto { position: absolute; inset: 0; z-index: -2; background: #6d5a45 url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/AlexanderNevskyCathedral-Sofia-6.jpg/1920px-AlexanderNevskyCathedral-Sofia-6.jpg') center 38% / cover no-repeat;
       filter: sepia(.18) saturate(.92); transform: scale(1.04); animation: respirar 28s ease-in-out infinite alternate; }
     @media (max-width: 760px) { .cabecera .foto { background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/AlexanderNevskyCathedral-Sofia-6.jpg/1280px-AlexanderNevskyCathedral-Sofia-6.jpg'); background-position: 55% 30%; } }
     @keyframes respirar { to { transform: scale(1.1) translateY(-1.5%); } }
     @media (prefers-reduced-motion: reduce) { .cabecera .foto { animation: none; } }
-    /* velo: oscurece arriba para leer y se disuelve hacia el color del papel abajo */
     .cabecera::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
       background:
         radial-gradient(120% 70% at 50% 18%, rgba(20,16,12,0) 0%, rgba(20,16,12,.25) 60%, rgba(20,16,12,.45) 100%),
-        linear-gradient(180deg, rgba(25,18,12,.35) 0%, rgba(25,18,12,.12) 35%, rgba(60,40,25,.30) 62%, rgba(233,226,212,.85) 88%, var(--fondo) 100%); }
-    /* borde inferior orgánico, como papel rasgado */
+        linear-gradient(180deg, rgba(25,18,12,.45) 0%, rgba(25,18,12,.18) 35%, rgba(60,40,25,.38) 62%, rgba(236,230,218,.85) 88%, var(--fondo) 100%); }
     .cabecera::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 70px; z-index: 0; pointer-events: none; background: var(--fondo);
       -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 70' preserveAspectRatio='none'%3E%3Cpath d='M0 38 C120 20 210 52 330 36 S560 12 690 34 880 56 1010 30 1150 22 1200 34 V70 H0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
               mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 70' preserveAspectRatio='none'%3E%3Cpath d='M0 38 C120 20 210 52 330 36 S560 12 690 34 880 56 1010 30 1150 22 1200 34 V70 H0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
     .cabecera > * { position: relative; z-index: 1; }
-    .cabecera .cir { color: #f0c873; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
-    .cabecera h1 { color: #fffaf1; text-shadow: 0 2px 18px rgba(0,0,0,.55); }
-    .cabecera h1 span { color: #ffd9a8; }
-    .cabecera .lema { color: #fbf3e4; text-shadow: 0 1px 10px rgba(0,0,0,.6); font-size: 16px; }
-    .credito-foto { position: absolute; right: 12px; top: 10px; font-size: 11px; color: rgba(255,250,241,.8); text-decoration: none; z-index: 2; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
-    .credito-foto:hover { text-decoration: underline; }
-    .cir { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 26px; color: var(--oro); letter-spacing: 1px; }
-    h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(40px, 8vw, 64px); margin: 4px 0 8px; line-height: 1; }
-    h1 span { color: var(--carmesi); font-style: italic; }
-    .lema { max-width: 620px; margin: 0 auto; color: var(--suave); line-height: 1.55; }
-    main { max-width: 1000px; margin: -110px auto 0; padding: 0 18px 50px; position: relative; z-index: 2; }
-    @media (max-width: 760px) { .cabecera { min-height: 64vh; padding-bottom: 130px; } main { margin-top: -90px; } }
-    .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-    .app { display: flex; flex-direction: column; background: var(--papel); border: 1px solid var(--linea); border-radius: 16px; overflow: hidden;
-      text-decoration: none; color: inherit; box-shadow: 0 6px 22px rgba(40, 30, 20, .10); transition: transform .2s, box-shadow .2s; }
-    a.app:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(40, 30, 20, .16); }
-    .ilus { height: 150px; display: grid; place-items: center; border-bottom: 1px solid var(--linea); }
+    .credito-foto { position: absolute; right: 12px; top: 12px; font-size: 11px; color: rgba(255,250,241,.8); text-decoration: none; z-index: 2; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+    .marca { position: absolute; left: 14px; top: 10px; display: flex; align-items: center; gap: 7px; color: #fffaf1; text-decoration: none; z-index: 2;
+      font-family: var(--titulo); font-weight: 600; font-size: 17px; letter-spacing: .3px; text-shadow: 0 1px 6px rgba(0,0,0,.5); opacity: .95; }
+    .marca svg { width: 26px; height: 26px; filter: drop-shadow(0 1px 3px rgba(0,0,0,.4)); }
+    .destino { font-family: var(--titulo); font-style: italic; font-size: 18px; color: #f0c873; text-shadow: 0 1px 8px rgba(0,0,0,.5); margin: 0 0 4px; }
+    h1 { font-family: var(--titulo); font-weight: 600; font-size: clamp(36px, 7.5vw, 58px); margin: 0 0 6px; line-height: 1.05; letter-spacing: -.5px; text-shadow: 0 2px 18px rgba(0,0,0,.55); }
+    .resta { font-size: 17px; color: #fbf3e4; text-shadow: 0 1px 10px rgba(0,0,0,.6); margin: 0 0 14px; }
+    .resta b { color: #ffd9a8; font-weight: 600; }
+    .cuenta { display: flex; gap: 8px; justify-content: center; }
+    .cuenta div { min-width: 64px; padding: 8px 6px 6px; border-radius: 12px; background: rgba(20,16,12,.38); border: 1px solid rgba(255,250,241,.25); backdrop-filter: blur(4px); }
+    .cuenta strong { display: block; font-family: var(--titulo); font-size: 28px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+    .cuenta span { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; opacity: .85; }
+    .nombre-form { display: flex; gap: 6px; justify-content: center; margin: 6px 0 4px; }
+    .nombre-form input { width: 190px; padding: 10px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.6); background: rgba(255,250,241,.95); font: inherit; color: var(--tinta); }
+    .nombre-form button, .cambiar { border: 0; border-radius: 999px; padding: 10px 16px; background: var(--carmesi); color: #fff; font-weight: 600; cursor: pointer; }
+    .cambiar { background: none; padding: 4px 8px; font-size: 12px; font-weight: 500; color: rgba(255,250,241,.85); text-decoration: underline; margin-top: 8px; }
+    main { max-width: 760px; margin: -100px auto 0; padding: 0 16px 40px; position: relative; z-index: 2; }
+    @media (max-width: 760px) { .cabecera { min-height: 60vh; padding-bottom: 120px; } main { margin-top: -84px; } }
+    .bloque { background: var(--papel); border: 1px solid var(--linea); border-radius: 16px; box-shadow: 0 6px 22px rgba(40,30,20,.10); }
+    h2.sec { font-family: var(--titulo); font-weight: 600; font-size: 21px; margin: 0 0 10px; }
+    .prep { padding: 18px 18px 8px; margin-bottom: 18px; }
+    .prep ul { list-style: none; margin: 0; padding: 0; }
+    .prep li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 11px 0; border-top: 1px solid var(--linea); line-height: 1.5; font-size: 14.5px; color: #3a3e45; }
+    .prep li:first-child { border-top: 0; }
+    .prep li .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #efe7d8; font-size: 18px; }
+    .prep li b { color: var(--tinta); font-weight: 600; }
+    .dias { display: flex; gap: 5px; margin-top: 8px; }
+    .dias div { flex: 1; min-width: 0; text-align: center; background: #fff; border: 1px solid var(--linea); border-radius: 10px; padding: 6px 2px; font-size: 11.5px; line-height: 1.35; }
+    .dias b { display: block; font-size: 13px; }
+    .dias strong { display: block; font-size: 18px; line-height: 1.3; }
+    .dias small { color: var(--suave); }
+    /* Apps: líneas que se despliegan */
+    .apps { overflow: hidden; }
+    .apps h2.sec { padding: 16px 18px 6px; margin: 0; }
+    .app { border-top: 1px solid var(--linea); }
+    .linea { display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 16px; background: none; border: 0; text-align: left; cursor: pointer; }
+    .linea:hover { background: rgba(0,0,0,.025); }
+    .linea .ico { flex: none; width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: var(--app); }
+    .linea .ico svg { width: 22px; height: 22px; }
+    .linea .tx { flex: 1; min-width: 0; }
+    .linea strong { display: block; font-size: 16px; font-weight: 600; }
+    .linea small { display: block; color: var(--suave); font-size: 13px; }
+    .linea .flecha { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: var(--suave); transition: transform .25s, background .2s, color .2s; }
+    .app.abierta .linea .flecha { transform: rotate(90deg); background: var(--app); color: #fff; }
+    .panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+    .app.abierta .panel { grid-template-rows: 1fr; }
+    .panel > div { overflow: hidden; }
+    .tarjeta { margin: 0 16px 16px; border: 1px solid var(--linea); border-radius: 14px; overflow: hidden; background: #fff; cursor: pointer; }
+    .ilus { height: 130px; display: grid; place-items: center; border-bottom: 1px solid var(--linea); }
     .ilus svg { width: 100%; height: 100%; }
-    .cuerpo { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .app h2 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 27px; margin: 0; }
-    .app p { margin: 0; line-height: 1.5; color: #3d4148; font-size: 14.5px; }
-    .etiquetas { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; }
+    .cuerpo { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .cuerpo h2 { display: none; }
+    .cuerpo p { margin: 0; line-height: 1.55; color: #3a3e45; font-size: 14.5px; }
+    .etiquetas { display: flex; gap: 6px; flex-wrap: wrap; }
     .etiquetas span { font-size: 11.5px; font-weight: 600; border: 1px solid currentColor; border-radius: 12px; padding: 2px 9px; color: var(--suave); }
-    .entrar { margin-top: 10px; align-self: flex-start; font-weight: 600; color: #fff; background: var(--carmesi); padding: 8px 16px; border-radius: 20px; font-size: 14px; }
-    .app.pronto { border-style: dashed; box-shadow: none; }
-    .app.pronto > * { opacity: .72; }
-    .app.pronto .entrar { background: transparent; color: var(--suave); border: 1px dashed var(--suave); }
-    footer { text-align: center; color: var(--suave); font-size: 12.5px; padding: 10px 18px 30px; line-height: 1.6; }
+    .entrar { align-self: flex-start; margin-top: 4px; font-weight: 600; color: #fff; background: var(--app); padding: 9px 18px; border-radius: 20px; font-size: 14px; border: 0; cursor: pointer; }
+    .pista { font-size: 12.5px; color: var(--suave); text-align: center; margin: 10px 0 0; }
+    /* Cortinilla de entrada a una app */
+    .cortina { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: var(--app); color: #fff; text-align: center; opacity: 0; transition: opacity .22s; }
+    .cortina.ver { opacity: 1; }
+    .cortina svg { width: 54px; height: 54px; }
+    .cortina strong { display: block; font-family: var(--titulo); font-size: 30px; font-weight: 600; margin-top: 10px; }
+    .cortina span { opacity: .85; }
+    footer { text-align: center; color: var(--suave); font-size: 12px; padding: 10px 18px 30px; line-height: 1.6; }
     footer a { color: var(--carmesi); }
+    footer .wf { display: inline-flex; align-items: center; gap: 5px; font-family: var(--titulo); font-weight: 600; color: var(--tinta); font-size: 13px; }
+    footer .wf svg { width: 16px; height: 16px; }
   </style>
 </head>
 <body>
   <header class="cabecera">
     <div class="foto" role="img" aria-label="Catedral de Alejandro Nevski, Sofía"></div>
+    <a class="marca" href="./" aria-label="WayFar"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9l6 15 6-11 6 11 6-15" fill="none" stroke="#fffaf1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="9" r="3.4" fill="#f0c873"/></svg>WayFar</a>
     <a class="credito-foto" href="https://commons.wikimedia.org/wiki/File:AlexanderNevskyCathedral-Sofia-6.jpg" target="_blank" rel="noopener">Foto: MrPanyGoff · CC BY-SA</a>
-    <div class="cir">София</div>
-    <h1>Sofía, <span>crece y no envejece</span></h1>
-    <p class="lema">«Расте, но не старее»: el lema de la ciudad. Ocho mil años de historia bajo los pies de una capital europea. Elige cómo quieres descubrirla.</p>
+    <p class="destino">Sofía · 4 – 8 de diciembre</p>
+    <h1 id="saludo">Hola</h1>
+    <form class="nombre-form" id="nombre-form" hidden>
+      <input id="nombre-in" autocomplete="given-name" maxlength="24" placeholder="¿Cómo te llamas?" aria-label="Tu nombre">
+      <button type="submit">Listo</button>
+    </form>
+    <p class="resta" id="resta"></p>
+    <div class="cuenta" id="cuenta" aria-live="off"></div>
+    <button class="cambiar" id="cambiar" type="button" hidden>No soy yo · cambiar nombre</button>
   </header>
 
   <main>
-    <section class="apps" aria-label="Aplicaciones">
-      <a class="app" href="aterrizando/">
-        <div class="ilus" style="background:#e7e9ef">
-          <svg viewBox="0 0 300 150" aria-hidden="true">
-            <path d="M30 118 C90 118, 120 60, 190 46" fill="none" stroke="#5c6f8a" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
-            <g transform="translate(196 44) rotate(-18)"><path d="M-14 0 L14 0 M0 0 L-6 -14 M0 0 L-6 14 M10 0 L6 -5 M10 0 L6 5" stroke="#a8322a" stroke-width="4" stroke-linecap="round" fill="none"/></g>
-            <g fill="none" stroke="#22262c" stroke-width="2.5"><path d="M214 124v-26l22-16 22 16v26z"/><path d="M230 124v-14h12v14"/></g>
-            <line x1="20" y1="124" x2="280" y2="124" stroke="#c9bfae" stroke-width="2"/>
-          </svg>
-        </div>
-        <div class="cuerpo">
-          <h2>Aterrizando</h2>
-          <p>Todo para llegar: los vuelos, cómo ir del aeropuerto a casa (y cuánto cuesta), los supermercados, farmacias, urgencias y paradas más cercanas, y el tiempo que hará.</p>
-          <div class="etiquetas"><span>Vuelos</span><span>Traslado</span><span>Servicios</span><span>Tiempo</span></div>
-          <span class="entrar">Entrar</span>
-        </div>
-      </a>
+    <section class="bloque prep" aria-labelledby="t-prep">
+      <h2 class="sec" id="t-prep">Antes de salir</h2>
+      <ul>
+        <li><span class="ic" aria-hidden="true">🧥</span><span><b>Ropa de abrigo y calzado cómodo.</b> En diciembre Sofía ronda los cero grados y puede nevar; caminaréis muchos kilómetros sobre adoquines.</span></li>
+        <li><span class="ic" aria-hidden="true">🌤</span><span><b>El tiempo en Sofía</b> durante el viaje:<span class="dias" id="dias"><small>Cargando previsión…</small></span></span></li>
+        <li><span class="ic" aria-hidden="true">✈️</span><span><b>Aeropuerto con dos horas de margen.</b> El vuelo FR6410 sale el viernes 4 a las 16:50 de la <b>Terminal 1</b> de Madrid-Barajas: estad allí a las 14:50. La vuelta, el martes 8 a las 17:25 desde la Terminal 2 de Sofía.</span></li>
+        <li><span class="ic" aria-hidden="true">💶</span><span><b>No hace falta cambiar moneda.</b> Bulgaria usa el euro desde el 1 de enero de 2026. Llevad algo de efectivo para bares pequeños y puestos; la tarjeta se acepta casi en todas partes.</span></li>
+      </ul>
+    </section>
 
-      <a class="app" href="itinerario/">
+    <section class="bloque apps" aria-labelledby="t-apps">
+      <h2 class="sec" id="t-apps">Tu viaje</h2>
+      <div class="app" data-app="itinerario" style="--app:#a8322a">
+        <button class="linea" type="button" aria-expanded="false">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8" stroke-dasharray="2.6 2.4"/></g></svg></span>
+          <span class="tx"><strong>Itinerario</strong><small>El plan del viaje, día a día</small></span>
+          <span class="flecha" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <div class="panel"><div>
+          <div class="tarjeta">
         <div class="ilus" style="background:#f2e4dc">
           <svg viewBox="0 0 300 150" aria-hidden="true">
-            <g font-family="Cormorant Garamond, Georgia, serif" font-weight="700" text-anchor="middle">
+            <g font-family="Fraunces, Georgia, serif" font-weight="700" text-anchor="middle">
               <g fill="#fffaf1" stroke="#ddd3c2"><rect x="34" y="30" width="38" height="44" rx="8"/><rect x="86" y="30" width="38" height="44" rx="8"/><rect x="138" y="30" width="38" height="44" rx="8" fill="#a8322a" stroke="#a8322a"/><rect x="190" y="30" width="38" height="44" rx="8"/><rect x="242" y="30" width="38" height="44" rx="8"/></g>
               <g font-size="22" fill="#22262c"><text x="53" y="62">4</text><text x="105" y="62">5</text><text x="157" y="62" fill="#fff">6</text><text x="209" y="62">7</text><text x="261" y="62">8</text></g>
             </g>
@@ -115,36 +164,23 @@
             <g fill="#a8322a" stroke="#fff" stroke-width="2"><circle cx="40" cy="112" r="7"/><circle cx="150" cy="108" r="7"/><circle cx="262" cy="112" r="7"/></g>
           </svg>
         </div>
-        <div class="cuerpo">
-          <h2>Itinerario</h2>
+            <div class="cuerpo">
+              <h2>Itinerario</h2>
           <p>El plan del viaje día a día, del 4 al 8 de diciembre, con la excursión a Plovdiv: cada parada y cada camino en el mapa, con horarios, precios y una narración que lo cuenta todo.</p>
           <div class="etiquetas"><span>Día a día</span><span>Narración</span><span>Plovdiv</span></div>
-          <span class="entrar">Entrar</span>
-        </div>
-      </a>
-
-      <a class="app" href="en-el-tiempo/">
-        <div class="ilus" style="background:#efe6d4">
-          <svg viewBox="0 0 300 150" aria-hidden="true">
-            <g fill="none" stroke="#a8322a" stroke-width="2.5">
-              <rect x="112" y="42" width="76" height="62" stroke-dasharray="6 5" stroke="#8e8577"/>
-              <path d="M70 120 L95 30 L205 26 L238 68 L228 122 Z" />
-              <path d="M40 132 L60 18 L240 10 L280 60 L262 140 Z" stroke-width="1.5" stroke-dasharray="3 5" stroke="#b8862b"/>
-            </g>
-            <g fill="#b8862b"><path d="M150 66 l7 7 -7 7 -7 -7z"/></g>
-            <g fill="#a8322a"><circle cx="112" cy="73" r="4"/><circle cx="188" cy="73" r="4"/><circle cx="150" cy="42" r="4"/><circle cx="150" cy="104" r="4"/></g>
-            <text x="150" y="146" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="13" fill="#6b6458" font-style="italic">Serdica · Sredets · Sofya · София</text>
-          </svg>
-        </div>
-        <div class="cuerpo">
-          <h2>Sofía en el tiempo</h2>
-          <p>Una línea temporal de la ciudad: de la aldea neolítica y la Serdica romana al Sredets medieval, la Sofya otomana, la capital de 1878 y los barrios de bloques, hasta la imagen de satélite de hoy.</p>
-          <div class="etiquetas"><span>Historia</span><span>Murallas y límites</span><span>Satélite</span></div>
-          <span class="entrar">Entrar</span>
-        </div>
-      </a>
-
-      <a class="app" href="explora/">
+              <button class="entrar" type="button">Entrar en Itinerario</button>
+            </div>
+          </div>
+        </div></div>
+      </div>
+      <div class="app" data-app="explora" style="--app:#2f7f86">
+        <button class="linea" type="button" aria-expanded="false">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></g><path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4z" fill="#fff"/></svg></span>
+          <span class="tx"><strong>Explora Sofía</strong><small>Lugares, historia y caminos a pie</small></span>
+          <span class="flecha" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <div class="panel"><div>
+          <div class="tarjeta">
         <div class="ilus" style="background:#e6efe9">
           <svg viewBox="0 0 300 150" aria-hidden="true">
             <g fill="none" stroke-linecap="round" stroke-width="3">
@@ -157,15 +193,23 @@
             <g><circle cx="175" cy="88" r="12" fill="#2f7f86" opacity=".2"/><circle cx="175" cy="88" r="5" fill="#2f7f86" stroke="#fff" stroke-width="2"/></g>
           </svg>
         </div>
-        <div class="cuerpo">
-          <h2>Explora Sofía</h2>
+            <div class="cuerpo">
+              <h2>Explora Sofía</h2>
           <p>Los lugares que no te puedes perder, con su historia narrada y rutas a pie entre ellos, más los planes de temporada de diciembre y la excursión a Plovdiv. Marca lo que ya has visitado.</p>
           <div class="etiquetas"><span>Turismo</span><span>Rutas a pie</span><span>GPS</span></div>
-          <span class="entrar">Entrar</span>
-        </div>
-      </a>
-
-      <a class="app" href="comer/">
+              <button class="entrar" type="button">Entrar en Explora Sofía</button>
+            </div>
+          </div>
+        </div></div>
+      </div>
+      <div class="app" data-app="comer" style="--app:#7a1f19">
+        <button class="linea" type="button" aria-expanded="false">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3v5.5a3 3 0 0 0 6 0V3M8.5 3v5.5M8.5 11.5V21M18 21V3c-2.3 1.3-3.5 4.2-3.5 7.8 0 2 1.4 3 3.5 3"/></g></svg></span>
+          <span class="tx"><strong>Comer en Sofía</strong><small>Dónde comer y qué pedir</small></span>
+          <span class="flecha" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <div class="panel"><div>
+          <div class="tarjeta">
         <div class="ilus" style="background:#f3e7d6">
           <svg viewBox="0 0 300 150" aria-hidden="true">
             <g fill="none" stroke="#a8322a" stroke-width="3" stroke-linecap="round">
@@ -176,20 +220,167 @@
             <g><circle cx="238" cy="112" r="10" fill="#2f7f86" opacity=".2"/><circle cx="238" cy="112" r="4.5" fill="#2f7f86" stroke="#fff" stroke-width="2"/></g>
           </svg>
         </div>
-        <div class="cuerpo">
-          <h2>Comer en Sofía</h2>
+            <div class="cuerpo">
+              <h2>Comer en Sofía</h2>
           <p>Restaurantes, bares y desayunos recomendados, con lo que hay que pedir según las reseñas, ordenados por cercanía a ti y con un botón que te lleva andando.</p>
           <div class="etiquetas"><span>Restaurantes</span><span>Bares</span><span>Qué pedir</span></div>
-          <span class="entrar">Entrar</span>
+              <button class="entrar" type="button">Entrar en Comer en Sofía</button>
+            </div>
+          </div>
+        </div></div>
+      </div>
+      <div class="app" data-app="en-el-tiempo" style="--app:#6b4a7e">
+        <button class="linea" type="button" aria-expanded="false">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g></svg></span>
+          <span class="tx"><strong>Descubre Sofía</strong><small>Historia y curiosidades</small></span>
+          <span class="flecha" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <div class="panel"><div>
+          <div class="tarjeta">
+        <div class="ilus" style="background:#efe6d4">
+          <svg viewBox="0 0 300 150" aria-hidden="true">
+            <g fill="none" stroke="#a8322a" stroke-width="2.5">
+              <rect x="112" y="42" width="76" height="62" stroke-dasharray="6 5" stroke="#8e8577"/>
+              <path d="M70 120 L95 30 L205 26 L238 68 L228 122 Z" />
+              <path d="M40 132 L60 18 L240 10 L280 60 L262 140 Z" stroke-width="1.5" stroke-dasharray="3 5" stroke="#b8862b"/>
+            </g>
+            <g fill="#b8862b"><path d="M150 66 l7 7 -7 7 -7 -7z"/></g>
+            <g fill="#a8322a"><circle cx="112" cy="73" r="4"/><circle cx="188" cy="73" r="4"/><circle cx="150" cy="42" r="4"/><circle cx="150" cy="104" r="4"/></g>
+            <text x="150" y="146" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="13" fill="#6b6458" font-style="italic">Serdica · Sredets · Sofya · София</text>
+          </svg>
         </div>
-      </a>
-
+            <div class="cuerpo">
+              <h2>Sofía en el tiempo</h2>
+          <p>Una línea temporal de la ciudad: de la aldea neolítica y la Serdica romana al Sredets medieval, la Sofya otomana, la capital de 1878 y los barrios de bloques, hasta la imagen de satélite de hoy.</p>
+          <div class="etiquetas"><span>Historia</span><span>Murallas y límites</span><span>Satélite</span></div>
+              <button class="entrar" type="button">Entrar en Descubre Sofía</button>
+            </div>
+          </div>
+        </div></div>
+      </div>
+      <div class="app" data-app="aterrizando" style="--app:#2f5d7c">
+        <button class="linea" type="button" aria-expanded="false">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0v5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z" fill="#fff"/></svg></span>
+          <span class="tx"><strong>Aterrizamos</strong><small>Vuelos, traslado, casa y gastos</small></span>
+          <span class="flecha" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <div class="panel"><div>
+          <div class="tarjeta">
+        <div class="ilus" style="background:#e7e9ef">
+          <svg viewBox="0 0 300 150" aria-hidden="true">
+            <path d="M30 118 C90 118, 120 60, 190 46" fill="none" stroke="#5c6f8a" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+            <g transform="translate(196 44) rotate(-18)"><path d="M-14 0 L14 0 M0 0 L-6 -14 M0 0 L-6 14 M10 0 L6 -5 M10 0 L6 5" stroke="#a8322a" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+            <g fill="none" stroke="#22262c" stroke-width="2.5"><path d="M214 124v-26l22-16 22 16v26z"/><path d="M230 124v-14h12v14"/></g>
+            <line x1="20" y1="124" x2="280" y2="124" stroke="#c9bfae" stroke-width="2"/>
+          </svg>
+        </div>
+            <div class="cuerpo">
+              <h2>Aterrizando</h2>
+          <p>Lo que necesitas al llegar: los vuelos, cómo ir del aeropuerto a casa y cuánto cuesta, los supermercados, farmacias, urgencias y paradas cerca de casa, y los gastos previstos del viaje.</p>
+          <div class="etiquetas"><span>Vuelos</span><span>Traslado</span><span>Servicios</span><span>Gastos</span></div>
+              <button class="entrar" type="button">Entrar en Aterrizamos</button>
+            </div>
+          </div>
+        </div></div>
+      </div>
     </section>
+    <p class="pista">Toca una línea para ver qué contiene; tócala otra vez para entrar.</p>
   </main>
 
   <footer>
-    Proyecto personal sin ánimo de lucro · Recreaciones históricas aproximadas<br>
-    Imágenes: Esri, Maxar, Earthstar Geographics · Mapas: © OpenStreetMap contributors<br>Foto de cabecera: Catedral de Alejandro Nevski, <a href="https://commons.wikimedia.org/wiki/File:AlexanderNevskyCathedral-Sofia-6.jpg" target="_blank" rel="noopener">MrPanyGoff, Wikimedia Commons</a> (CC BY-SA)
+    <span class="wf"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9l6 15 6-11 6 11 6-15" fill="none" stroke="#a8322a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="9" r="3.4" fill="#b8862b"/></svg>WayFar</span><br>
+    © 2026 joverig · Todos los derechos reservados · Prohibida la copia o reutilización sin autorización<br>Recreaciones históricas aproximadas<br>
+    Tiempo: Open-Meteo · Imágenes: Esri, Maxar, Earthstar Geographics · Mapas: © OpenStreetMap contributors<br>Foto de cabecera: Catedral de Alejandro Nevski, <a href="https://commons.wikimedia.org/wiki/File:AlexanderNevskyCathedral-Sofia-6.jpg" target="_blank" rel="noopener">MrPanyGoff, Wikimedia Commons</a> (CC BY-SA)
   </footer>
+
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var CLAVE = 'wayfar-nombre';
+    var SALIDA = Date.parse('2026-12-04T15:50:00Z');   // FR6410, 16:50 en Madrid
+    var LLEGADA = Date.parse('2026-12-04T19:20:00Z');  // 21:20 en Sofía
+    var FIN = Date.parse('2026-12-08T19:10:00Z');      // vuelta en Madrid, 20:10
+    var leer = function () { try { return localStorage.getItem(CLAVE) || ''; } catch (e) { return ''; } };
+    var guardar = function (v) { try { v ? localStorage.setItem(CLAVE, v) : localStorage.removeItem(CLAVE); } catch (e) {} };
+
+    /* ---------- saludo y cuenta atrás ---------- */
+    function pintarSaludo() {
+      var n = leer();
+      $('saludo').textContent = n ? 'Hola, ' + n : 'Hola';
+      $('nombre-form').hidden = !!n;
+      $('cambiar').hidden = !n;
+    }
+    $('nombre-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = $('nombre-in').value.trim().replace(/\s+/g, ' ');
+      if (v) { guardar(v.charAt(0).toUpperCase() + v.slice(1)); pintarSaludo(); }
+    });
+    $('cambiar').onclick = function () { guardar(''); $('nombre-in').value = ''; pintarSaludo(); $('nombre-in').focus(); };
+
+    var plural = function (n, s, p) { return n + ' ' + (n === 1 ? s : p); };
+    function tic() {
+      var ahora = Date.now(), cuenta = $('cuenta');
+      if (ahora < SALIDA) {
+        var t = Math.floor((SALIDA - ahora) / 1000), d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
+        $('resta').innerHTML = 'Te quedan <b>' + plural(d, 'día', 'días') + ' y ' + plural(h, 'hora', 'horas') + '</b> para despegar';
+        var dos = function (x) { return (x < 10 ? '0' : '') + x; };
+        cuenta.innerHTML = [[d, 'días'], [dos(h), 'horas'], [dos(m), 'min'], [dos(s), 'seg']].map(function (x) { return '<div><strong>' + x[0] + '</strong><span>' + x[1] + '</span></div>'; }).join('');
+      } else if (ahora < LLEGADA) {
+        $('resta').innerHTML = '<b>¡En el aire!</b> Aterrizáis en Sofía a las 21:20, hora local'; cuenta.innerHTML = '';
+      } else if (ahora < FIN) {
+        var dia = Math.min(5, Math.floor((ahora - Date.parse('2026-12-03T22:00:00Z')) / 864e5) + 1);
+        $('resta').innerHTML = 'Día <b>' + dia + ' de 5</b> en Sofía. Que lo disfrutéis'; cuenta.innerHTML = '';
+      } else {
+        $('resta').innerHTML = '<b>Bienvenidos a casa.</b> Gracias por viajar con WayFar'; cuenta.innerHTML = '';
+      }
+    }
+    pintarSaludo(); tic(); setInterval(tic, 1000);
+
+    /* ---------- tiempo en Sofía (Open-Meteo) ---------- */
+    var ICO = function (c) { return c <= 1 ? '☀️' : c <= 3 ? '⛅' : c <= 48 ? '🌫' : c <= 67 ? '🌧' : c <= 77 ? '❄️' : c <= 82 ? '🌦' : c <= 86 ? '🌨' : '⛈'; };
+    var DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+    (function tiempo() {
+      var base = 'https://api.open-meteo.com/v1/forecast?latitude=42.6977&longitude=23.3219&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FSofia';
+      var pintar = function (j, real) {
+        var d = j.daily;
+        $('dias').innerHTML = d.time.map(function (f, i) {
+          var dt = new Date(f + 'T12:00:00');
+          return '<div><small>' + DIAS[dt.getDay()] + ' ' + dt.getDate() + '</small><strong>' + ICO(d.weather_code[i]) + '</strong>' +
+            '<b>' + Math.round(d.temperature_2m_max[i]) + '°</b>' + Math.round(d.temperature_2m_min[i]) + '°</div>';
+        }).join('') + (real ? '' : '<small style="align-self:center;padding:0 4px">Aún sin previsión para el viaje: estos son los próximos días.</small>');
+      };
+      fetch(base + '&start_date=2026-12-04&end_date=2026-12-08').then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (j) { pintar(j, true); })
+        .catch(function () {
+          fetch(base + '&forecast_days=5').then(function (r) { return r.json(); }).then(function (j) { pintar(j, false); })
+            .catch(function () { $('dias').innerHTML = '<small>Sin conexión con el servicio del tiempo.</small>'; });
+        });
+    })();
+
+    /* ---------- apps: un toque despliega, el segundo entra ---------- */
+    function entrar(app) {
+      var c = document.createElement('div');
+      c.className = 'cortina'; c.style.setProperty('--app', app.style.getPropertyValue('--app'));
+      c.innerHTML = '<div>' + app.querySelector('.ico').innerHTML + '<strong></strong><span></span></div>';
+      c.querySelector('strong').textContent = app.querySelector('.linea strong').textContent;
+      c.querySelector('span').textContent = app.querySelector('.linea small').textContent;
+      document.body.appendChild(c);
+      requestAnimationFrame(function () { c.classList.add('ver'); });
+      try { sessionStorage.setItem('sofia-salto', JSON.stringify({ desde: 'portal', hacia: app.dataset.app, portal: true, t: Date.now() })); } catch (e) {}
+      setTimeout(function () { location.href = app.dataset.app + '/'; }, 650);
+    }
+    var apps = document.querySelectorAll('.app');
+    Array.prototype.forEach.call(apps, function (app) {
+      var linea = app.querySelector('.linea');
+      linea.addEventListener('click', function () {
+        if (app.classList.contains('abierta')) { entrar(app); return; }
+        Array.prototype.forEach.call(apps, function (o) { o.classList.remove('abierta'); o.querySelector('.linea').setAttribute('aria-expanded', 'false'); });
+        app.classList.add('abierta'); linea.setAttribute('aria-expanded', 'true');
+      });
+      app.querySelector('.tarjeta').addEventListener('click', function () { entrar(app); });
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) Array.prototype.forEach.call(document.querySelectorAll('.cortina'), function (c) { c.remove(); }); });
+  })();
+  </script>
 </body>
 </html>

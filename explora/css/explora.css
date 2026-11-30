@@ -1,3 +1,4 @@
+/*! WayFar · © 2026 joverig. Todos los derechos reservados. Prohibida su copia, modificación o reutilización sin autorización escrita. */
 /* Viajando por Sofía · mismo estilo que «Sofía en el tiempo»: pergamino, tinta y carmesí */
 :root {
   --papel: rgba(246, 241, 231, 0.96);
@@ -7,7 +8,7 @@
   --oro: #b8862b;
   --turquesa: #2f7f86;
   --linea: #ddd3c2;
-  font-family: "Manrope", "Segoe UI", system-ui, sans-serif;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; height: 100dvh; overflow: hidden; background: #e9e2d4; color: var(--tinta); }
@@ -18,7 +19,7 @@ html, body { margin: 0; height: 100%; height: 100dvh; overflow: hidden; backgrou
   background: var(--papel); padding: 8px 14px; border-radius: 12px;
   box-shadow: 0 6px 24px rgba(40, 30, 20, .2); border: 1px solid rgba(168, 50, 42, .12);
 }
-.cabecera h1 { margin: 0; font: 700 21px "Cormorant Garamond", Georgia, serif; white-space: nowrap; }
+.cabecera h1 { margin: 0; font: 700 21px Fraunces, Georgia, serif; white-space: nowrap; }
 .cabecera h1 span { color: var(--carmesi); font-style: italic; }
 
 .botones-mapa { position: absolute; top: 88px; left: 12px; display: grid; gap: 8px; }
@@ -72,13 +73,13 @@ html, body { margin: 0; height: 100%; height: 100dvh; overflow: hidden; backgrou
   display: inline-block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .8px;
   color: var(--carmesi); border: 1px solid currentColor; border-radius: 12px; padding: 2px 8px;
 }
-#vista-ficha h2 { font: 700 27px/1.1 "Cormorant Garamond", Georgia, serif; margin: 8px 0 4px; }
+#vista-ficha h2 { font: 700 27px/1.1 Fraunces, Georgia, serif; margin: 8px 0 4px; }
 .distancia-yo { margin: 0 0 4px; color: var(--turquesa); font-weight: 600; font-size: 13px; }
 .resumen { font-weight: 600; font-size: 15px; line-height: 1.45; margin: 6px 0; }
 .historia p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.55; color: #34383f; }
 .leer-mas { display: none; }
 #vista-ficha h3 {
-  font: 700 19px "Cormorant Garamond", Georgia, serif; margin: 16px 0 6px; padding-top: 12px; border-top: 1px solid var(--linea);
+  font: 700 19px Fraunces, Georgia, serif; margin: 16px 0 6px; padding-top: 12px; border-top: 1px solid var(--linea);
 }
 .rutas { list-style: none; margin: 0; padding: 0; }
 .rutas > li { border: 1px solid var(--linea); border-radius: 12px; margin-bottom: 8px; background: #fffaf1; overflow: hidden; }
@@ -139,7 +140,7 @@ html, body { margin: 0; height: 100%; height: 100dvh; overflow: hidden; backgrou
 .ruta-extremos { margin: 2px 0 10px; font-size: 14px; color: var(--suave); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .ruta-extremos .flecha { color: var(--carmesi); font-weight: 700; }
 .ruta-cifras { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
-.ruta-cifras strong { font-size: 26px; color: var(--carmesi); font-family: "Cormorant Garamond", Georgia, serif; }
+.ruta-cifras strong { font-size: 26px; color: var(--carmesi); font-family: Fraunces, Georgia, serif; }
 .ruta-cifras span { color: var(--suave); font-size: 14px; }
 .ruta-camino { margin: 0 0 12px; padding-left: 18px; font-size: 14px; line-height: 1.5; }
 .ruta-camino li { margin: 3px 0; }

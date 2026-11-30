@@ -1,3 +1,4 @@
+/*! WayFar · © 2026 joverig. Todos los derechos reservados. Prohibida su copia, modificación o reutilización sin autorización escrita. */
 /*
  * Configuración del visor: línea temporal de Sofía.
  * Cada entrada es un "paso" del slider; se ordenan por `anio`.

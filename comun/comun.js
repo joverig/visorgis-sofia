@@ -1,3 +1,4 @@
+/*! WayFar · © 2026 joverig. Todos los derechos reservados. Prohibida su copia, modificación o reutilización sin autorización escrita. */
 /* Recursos comunes de las apps de Sofía.
  *  - SofiaComun.enlacePortal(contenedor): añade el enlace «Menú» al principio del contenedor.
  *  - SofiaComun.Narrador(baseAudio): botón de narración. Lee baseAudio + 'manifest.json'
@@ -80,7 +81,7 @@
     return es || (esLatino(lat) && lat) || (esLatino(en) && en) || transliterar(n);
   };
   const S = window.ol && ol.style;
-  const fuente = (peso, px, extra) => (extra ? extra + ' ' : '') + peso + ' ' + px + 'px "Manrope", "Segoe UI", sans-serif';
+  const fuente = (peso, px, extra) => (extra ? extra + ' ' : '') + peso + ' ' + px + 'px Inter, "Segoe UI", sans-serif';
   const cacheBase = {};
   const B = {
     fondo: '#f4efe6', agua: '#cddde1', aguaTxt: '#5b7f8a', parque: '#e2e8d2', bosque: '#d9e2c7', edificio: '#e9e2d6', edificioBorde: '#ddd4c4',
@@ -379,9 +380,9 @@
       ico: '<g ' + BA + '><circle cx="12" cy="12" r="9"/></g><path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4z" fill="#fff"/>' },
     comer: { nombre: 'Comer en Sofía', lema: 'Dónde comer y qué pedir', color: '#7a1f19',
       ico: '<g ' + BA + '><path d="M5.5 3v5.5a3 3 0 0 0 6 0V3M8.5 3v5.5M8.5 11.5V21M18 21V3c-2.3 1.3-3.5 4.2-3.5 7.8 0 2 1.4 3 3.5 3"/></g>' },
-    aterrizando: { nombre: 'Aterrizando', lema: 'Vuelos, traslado y casa', color: '#2f5d7c',
+    aterrizando: { nombre: 'Aterrizamos', lema: 'Vuelos, traslado, casa y gastos', color: '#2f5d7c',
       ico: '<path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0v5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z" fill="#fff"/>' },
-    'en-el-tiempo': { nombre: 'Sofía en el tiempo', lema: 'La ciudad a lo largo de los siglos', color: '#6b4a7e',
+    'en-el-tiempo': { nombre: 'Descubre Sofía', lema: 'Historia y curiosidades', color: '#6b4a7e',
       ico: '<g ' + BA + '><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g>' }
   };
   const CLAVE_SALTO = 'sofia-salto';
@@ -434,6 +435,7 @@
       salir(u.href);
     }, true);
     const s = leerSalto();
+    if (s && s.portal) { guardarSalto(null); if (s.hacia === aqui && Date.now() - s.t < 60e3) cortinilla(aqui, null); return; }
     if (!s || s.hacia !== aqui || Date.now() - s.t > 6 * 3600e3) { if (s && s.desde === aqui) guardarSalto(null); return; }
     if (!s.vista) { cortinilla(aqui, s.regreso ? null : s.desde); s.vista = true; guardarSalto(s.regreso ? null : s); }
     if (!s.regreso) botonVolver(s);
@@ -569,5 +571,65 @@
     return { x: t.left + px[0] - r, y: t.top + px[1] - r, w: 2 * r, h: 2 * r };
   }
 
-  window.SofiaComun = { enlacePortal, Narrador, ICONO, capaCalles, visitados, basesMapa, botonCapa, localizador, aviso, ZOOM_MIN, pistaMapa, leyenda, etiquetaFlotante, panelMovil, esTactil, APPS, enItinerario, chipsItinerario, demo, demoApp, rectMapa, coordVisible };
+
+  /* Lugares destacados en los textos de las fichas: los nombres de lugares de Explora y de restaurantes
+   * de Comer se marcan en negrita cursiva; la primera mención de cada uno enlaza con su ficha.
+   * Uso: SofiaComun.resaltar(elemento, idPropio)  (idPropio: la ficha abierta, que no se enlaza a sí misma) */
+  const ALIAS = {
+    nevski: ['Alejandro Nevski'], santasofia: ['basílica de Santa Sofía'], rusa: ['iglesia rusa'], serdica: ['Serdica'],
+    rotonda: ['Rotonda de San Jorge', 'Rotonda'], nedelya: ['Sveta Nedelya', 'Santa Nedelya'], banyabashi: ['Banya Bashi'],
+    halite: ['Mercado Central'], banos: ['Baños Minerales'], galeria: ['Galería Nacional'], teatro: ['Teatro Nacional'],
+    parlamento: ['Zar Libertador'], ndk: ['Palacio Nacional de Cultura'], boyana: ['Boyana'], zhenski: ['Zhenski Pazar', 'Mercado de las Mujeres'],
+    leones: ['puente de los Leones'], borisova: ['Borisova Gradina'], ejercito: ['Ejército Soviético'], siete: ['Siete Santos'],
+    petka: ['Santa Petka'], aguilas: ['Puente de las Águilas'], vitosha: ['bulevar Vitosha'], shishman: ['Tsar Shishman'],
+    pdv_nebet: ['Nebet Tepe'], pdv_teatro: ['Teatro Romano'], pdv_kapana: ['Kapana'], pdv_basilica: ['Gran Basílica del Obispo'],
+    pdv_hisar: ['Hisar Kapiya', 'Hisar Kapia'], mercadoaleman: ['mercado navideño alemán'], jardin: ['Jardín de la Ciudad'],
+    kashti: ['Hadjidraganovite Kashti']
+  };
+  let lugaresPromesa = null;
+  const raizApps = () => (appDe(location.href) ? '../' : '');
+  function lugaresConocidos() {
+    if (lugaresPromesa) return lugaresPromesa;
+    const r = raizApps(), leer = (u) => fetch(r + u).then((x) => x.json()).catch(() => ({ features: [] }));
+    lugaresPromesa = Promise.all([leer('explora/datos/puntos.geojson'), leer('comer/datos/restaurantes.geojson')]).then(([ex, co]) => {
+      const lista = [], visto = new Set();
+      const meter = (txt, app, id) => { txt = txt.trim(); const k = txt.toLowerCase(); if (txt.length < 4 || visto.has(k)) return; visto.add(k); lista.push({ txt, app, id }); };
+      ex.features.forEach((f) => { const q = f.properties; meter(q.nombre.replace(/\s*\(.*\)$/, '').replace(/^Plovdiv:\s*/, ''), 'explora', q.id); (ALIAS[q.id] || []).forEach((a) => meter(a, 'explora', q.id)); });
+      co.features.forEach((f) => { const q = f.properties; meter(q.nombre.replace(/\s*\(.*\)$/, ''), 'comer', q.id); (ALIAS[q.id] || []).forEach((a) => meter(a, 'comer', q.id)); });
+      lista.sort((a, b) => b.txt.length - a.txt.length);
+      const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const re = lista.length ? new RegExp('(?<![\\p{L}\\p{N}])(' + lista.map((x) => esc(x.txt)).join('|') + ')(?![\\p{L}\\p{N}])', 'giu') : null;
+      const porTxt = new Map(lista.map((x) => [x.txt.toLowerCase(), x]));
+      return { re, porTxt };
+    });
+    return lugaresPromesa;
+  }
+  function resaltar(el, idPropio) {
+    if (!el) return Promise.resolve();
+    return lugaresConocidos().then(({ re, porTxt }) => {
+      if (!re) return;
+      const aqui = appDe(location.href), enlazados = new Set();
+      const nodos = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentNode.closest('a, b, strong, button, .lugar') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+      while (w.nextNode()) nodos.push(w.currentNode);
+      nodos.forEach((n) => {
+        const t = n.nodeValue; re.lastIndex = 0;
+        if (!re.test(t)) return;
+        re.lastIndex = 0;
+        const frag = document.createDocumentFragment(); let i = 0, m;
+        while ((m = re.exec(t))) {
+          const x = porTxt.get(m[0].toLowerCase());
+          if (m.index > i) frag.appendChild(document.createTextNode(t.slice(i, m.index)));
+          const clave = x.app + ':' + x.id, enlace = x.id !== idPropio && !enlazados.has(clave);
+          const e = document.createElement(enlace ? 'a' : 'strong');
+          e.className = 'lugar'; e.textContent = m[0];
+          if (enlace) { enlazados.add(clave); e.href = (aqui === x.app ? '' : raizApps() + x.app + '/') + '#' + x.id; e.title = 'Ver ficha en ' + APPS[x.app].nombre; }
+          frag.appendChild(e); i = m.index + m[0].length;
+        }
+        if (i < t.length) frag.appendChild(document.createTextNode(t.slice(i)));
+        n.parentNode.replaceChild(frag, n);
+      });
+    });
+  }
+
+  window.SofiaComun = { resaltar, enlacePortal, Narrador, ICONO, capaCalles, visitados, basesMapa, botonCapa, localizador, aviso, ZOOM_MIN, pistaMapa, leyenda, etiquetaFlotante, panelMovil, esTactil, APPS, enItinerario, chipsItinerario, demo, demoApp, rectMapa, coordVisible };
 })();
