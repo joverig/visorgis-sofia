@@ -1,13 +1,12 @@
-# Sofía · portal de apps
+# WayFar
 
-Pequeño ecosistema de apps web estáticas sobre Sofía (Bulgaria), hechas con OpenLayers.
+Guía de viaje web: itinerario día a día, lugares con su historia narrada, rutas a pie, dónde comer e información para la llegada.
 
-- **Portal** — https://joverig.github.io/visorgis-sofia/
-- **Sofía en el tiempo** (`www/en-el-tiempo/`) — línea temporal desde el neolítico hasta hoy: recreaciones de recintos, puertas, hitos y barrios, e imágenes de satélite históricas (Esri Wayback).
-- **Aterrizando** (`www/aterrizando/`) — vuelos, traslado del aeropuerto a casa, servicios cercanos con horarios y previsión del tiempo.
-- **Itinerario** (`www/itinerario/`) — el plan día a día del 4 al 8 de diciembre (Sofía y Plovdiv), con narración de cada parada y cada camino.
-- **Explora Sofía** (`www/explora/`, antes «Viajando por Sofía») — lugares de interés con su historia, rutas a pie entre ellos, planes de temporada y posición GPS.
+**© 2026 joverig. Todos los derechos reservados.**
 
-Cada descripción tiene un botón de narración: los audios se generan con Azure Speech (`4_Generar_audios.bat`) y se publican como mp3 en `www/<app>/audio/`.
+Este repositorio es público solo para alojar la aplicación. El código, el diseño, los textos, los datos y los audios **no son de libre uso**: no se pueden copiar, modificar, redistribuir ni utilizar, total o parcialmente, sin autorización previa y por escrito del titular. Consulta el archivo [LICENSE](LICENSE).
 
-Recreaciones históricas aproximadas. Mapas © OpenStreetMap contributors © CARTO; imágenes Esri, Maxar, Earthstar Geographics.
+Para solicitar permisos o colaborar, abre un *issue* en este repositorio.
+
+---
+Recreaciones históricas aproximadas. Mapas © OpenStreetMap contributors; imágenes Esri, Maxar, Earthstar Geographics. Las bibliotecas de terceros (OpenLayers, BSD-2-Clause) conservan sus propias licencias.

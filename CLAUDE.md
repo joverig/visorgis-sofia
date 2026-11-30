@@ -3,11 +3,14 @@
 Web estática (OpenLayers 10.5, sin build) para un viaje de 7 personas a Sofía del 4 al 8 de diciembre de 2026.
 Publicada en GitHub Pages: https://joverig.github.io/visorgis-sofia/ (repo `joverig/visorgis-sofia`).
 Idioma: todo en español. Diseño pensado primero para móvil.
+Nombre de la app: **WayFar** (logo SVG «W» de camino con punto dorado; icono en `www/comun/wayfar.svg`). Tipografía: Fraunces (títulos) + Inter (texto).
+Portal (`www/index.html`): saludo con el nombre guardado solo en el móvil (`localStorage` `wayfar-nombre`, nunca nombres en el código), cuenta atrás al vuelo FR6410 (4 dic 16:50 Madrid, T1), preparativos, tiempo de Open-Meteo y las apps como líneas desplegables (1.er toque despliega, 2.º entra con cortinilla). Orden: Itinerario, Explora, Comer, Descubre Sofía (`en-el-tiempo/`), Aterrizamos (`aterrizando/`).
+Lugares destacados: `SofiaComun.resaltar(el, idPropio)` marca en los textos los nombres de Explora y Comer (alias en `ALIAS` de `comun.js`) y enlaza la primera mención.
 
 ## Apps (carpeta `www/`)
 | Carpeta | App | Datos |
 |---|---|---|
-| `index.html` | Portal / menú | — |
+| `index.html` | Portal WayFar (saludo, cuenta atrás, preparativos, apps desplegables) | — |
 | `aterrizando/` | Aterrizando: llegada, alojamiento, tiempo, servicios cerca de casa, **Gastos** | `aterrizando/js/datos.js` |
 | `itinerario/` | Itinerario día a día (paradas, caminos, reservas, comidas, opcionales, avisos, narración) | `itinerario/datos/itinerario.json` (GENERADO) |
 | `en-el-tiempo/` | Sofía en el tiempo (capas históricas) | `en-el-tiempo/js/capas.js` |

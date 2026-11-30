@@ -6,3 +6,29 @@
 /datos_rutas/
 # Cache de Python
 __pycache__/
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+php/conn.php
+conn_l.php
+# Logs y temporales
+*.log
+logs/
+tmp/
+*.tmp
+# Dependencias y compilados
+node_modules/
+*.pyc
+.venv/
+venv/
+# Sistema y editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

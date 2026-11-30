@@ -1,0 +1,2 @@
+clave=PEGA_AQUI_TU_CLAVE
+region=auto

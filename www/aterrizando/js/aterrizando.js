@@ -1,3 +1,4 @@
+/*! WayFar · © 2026 joverig. Todos los derechos reservados. Prohibida su copia, modificación o reutilización sin autorización escrita. */
 /* Aterrizando en Sofía · vuelos, traslado, servicios cercanos (mapa) y previsión del tiempo */
 (function () {
   'use strict';

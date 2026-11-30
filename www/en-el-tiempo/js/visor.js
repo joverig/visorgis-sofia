@@ -1,3 +1,4 @@
+/*! WayFar · © 2026 joverig. Todos los derechos reservados. Prohibida su copia, modificación o reutilización sin autorización escrita. */
 /* visorgis_sofia · lógica del visor (OpenLayers, build UMD global `ol`) */
 (function () {
   'use strict';
