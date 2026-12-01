@@ -360,6 +360,8 @@
 
     /* ---------- bienvenida y saludo ---------- */
     var bv = $('bienvenida');
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
     function pintarSaludo() {
       var n = leer();
       $('saludo').textContent = n ? V.saludo + n : 'Hola';
@@ -367,13 +369,15 @@
     }
     function cerrarBienvenida() {
       if (bv.hidden || bv.classList.contains('fuera')) return;
+      if (document.activeElement) document.activeElement.blur();
+      window.scrollTo(0, 0);   // la portada siempre arriba, con la foto de Sofía
       bv.classList.add('fuera'); document.body.classList.remove('con-bienvenida');
       setTimeout(function () { bv.hidden = true; bv.classList.remove('fuera'); }, 520);
     }
     function abrirBienvenida(pedir) {
       bv.hidden = false; document.body.classList.add('con-bienvenida');
       $('bv-form').hidden = !pedir;
-      if (pedir) setTimeout(function () { $('bv-nombre').focus(); }, 1200);
+      if (pedir) setTimeout(function () { $('bv-nombre').focus({ preventScroll: true }); }, 1200);
       else { setTimeout(cerrarBienvenida, 1700); bv.onclick = cerrarBienvenida; }
     }
     $('bv-nombre').addEventListener('input', function () { $('bv-ok').disabled = !this.value.trim(); });
