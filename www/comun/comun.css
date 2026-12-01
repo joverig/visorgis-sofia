@@ -65,14 +65,19 @@
 @media (min-width: 761px) { .ver-lista { display: none !important; } }
 
 /* ---------- Saltos entre apps ---------- */
+/* Transición nativa entre páginas (Chrome, Edge, Safari recientes): funde una página con la siguiente sin pantallazo */
+@view-transition { navigation: auto; }
 body { transition: opacity .22s ease, transform .22s ease; }
 body.sofia-saliendo { opacity: 0; transform: scale(.98); }
 .sofia-cortinilla { position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center; color: #fff; cursor: pointer;
   animation: sc-entra .35s ease both; transition: opacity .45s ease, transform .45s ease; }
 .sofia-cortinilla.fuera { opacity: 0; transform: scale(1.04); pointer-events: none; }
+/* Pantalla de carga que llega ya pintada desde la página anterior: sin animación de entrada */
+.sofia-cortinilla.quieta, .sofia-cortinilla.quieta .sc-caja { animation: none; }
+.sofia-cortinilla .sc-ico svg { width: 44px; height: 44px; }
 .sofia-cortinilla .sc-caja { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 24px; animation: sc-sube .5s .05s ease both; }
 .sofia-cortinilla .sc-ico { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.16); border: 2px solid rgba(255,255,255,.55); margin-bottom: 8px; }
-.sofia-cortinilla strong { font: 700 30px "Playfair Display", Georgia, serif; letter-spacing: .2px; }
+.sofia-cortinilla strong { font: 700 30px "Source Serif 4", Georgia, serif; letter-spacing: .2px; }
 .sofia-cortinilla .sc-lema { font-size: 15px; opacity: .9; }
 .sofia-cortinilla small { margin-top: 14px; font-size: 12.5px; opacity: .75; text-transform: uppercase; letter-spacing: 1px; }
 @keyframes sc-entra { from { opacity: 0; } to { opacity: 1; } }

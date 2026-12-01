@@ -19,7 +19,7 @@
     // Si el navegador tiene guardado un index.html antiguo, recarga con la versión publicada
     // (GitHub Pages deja la página en caché unos minutos). VERSION se actualiza en cada publicación.
     (function () {
-      var VERSION = '202611250130';
+      var VERSION = '?v=202612010846'.slice(3);   // publicar.bat actualiza este número con los ?v=
       if (location.protocol.indexOf('http') !== 0) return;
       fetch('../version.txt', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
         v = (v || '').trim();
@@ -39,8 +39,10 @@
   </script>
   <link rel="stylesheet" href="../comun/comun.css?v=202612010846">
   <link rel="stylesheet" href="css/visor.css?v=202612010846">
+  <script>/* Pantalla de carga traída de la página anterior: color de fondo desde el primer pintado */(function(){try{var c=JSON.parse(sessionStorage.getItem('wayfar-cortinilla'));if(c&&Date.now()-c.t<8000)document.documentElement.style.background=c.color;}catch(e){}})();</script>
 </head>
 <body>
+  <script>(function(){try{var c=JSON.parse(sessionStorage.getItem('wayfar-cortinilla'));sessionStorage.removeItem('wayfar-cortinilla');if(!c||Date.now()-c.t>8000)return;var d=document.createElement('div');d.id='sofia-llegada';d.className='sofia-cortinilla quieta';d.style.background=c.color;d.innerHTML=c.html;document.body.appendChild(d);}catch(e){}})();</script>
   <div id="mapa"></div>
 
   <header class="cabecera">

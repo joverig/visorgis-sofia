@@ -136,11 +136,16 @@
     .entrar { align-self: flex-start; margin-top: 4px; font-weight: 600; color: #fff; background: var(--app); padding: 9px 18px; border-radius: 20px; font-size: 14px; border: 0; cursor: pointer; }
     .pista { font-size: 12.5px; color: var(--suave); text-align: center; margin: 10px 0 0; }
     /* Cortinilla de entrada a una app */
-    .cortina { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: var(--app); color: #fff; text-align: center; opacity: 0; transition: opacity .22s; }
-    .cortina.ver { opacity: 1; }
-    .cortina svg { width: 54px; height: 54px; }
-    .cortina strong { display: block; font-family: var(--titulo); font-size: 30px; font-weight: 600; margin-top: 10px; }
-    .cortina span { opacity: .85; }
+    /* Pantalla de carga de las apps (la misma que pinta comun.css en cada app, para que el paso sea continuo) */
+    @view-transition { navigation: auto; }
+    .sofia-cortinilla { position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center; color: #fff; animation: sc-entra .2s ease both; }
+    .sofia-cortinilla .sc-caja { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 24px; animation: sc-sube .4s ease both; }
+    .sofia-cortinilla .sc-ico { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.16); border: 2px solid rgba(255,255,255,.55); margin-bottom: 8px; }
+    .sofia-cortinilla .sc-ico svg { width: 44px; height: 44px; }
+    .sofia-cortinilla strong { font: 700 30px "Source Serif 4", Georgia, serif; letter-spacing: .2px; }
+    .sofia-cortinilla .sc-lema { font-size: 15px; opacity: .9; }
+    @keyframes sc-entra { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes sc-sube { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
     footer { text-align: center; color: var(--suave); font-size: 12px; padding: 10px 18px 30px; line-height: 1.6; }
     footer a { color: var(--carmesi); }
     footer .wf { display: inline-flex; align-items: center; gap: 5px; font-family: var(--titulo); font-weight: 600; color: var(--tinta); font-size: 13px; }
@@ -453,15 +458,18 @@
 
     /* ---------- apps: un toque despliega, el segundo entra ---------- */
     function entrar(app) {
+      var color = app.style.getPropertyValue('--app').trim();
       var c = document.createElement('div');
-      c.className = 'cortina'; c.style.setProperty('--app', app.style.getPropertyValue('--app'));
-      c.innerHTML = '<div>' + app.querySelector('.ico').innerHTML + '<strong></strong><span></span></div>';
+      c.className = 'sofia-cortinilla'; c.style.background = color;
+      c.innerHTML = '<div class="sc-caja"><span class="sc-ico">' + app.querySelector('.ico').innerHTML + '</span><strong></strong><span class="sc-lema"></span></div>';
       c.querySelector('strong').textContent = app.querySelector('.linea strong').textContent;
-      c.querySelector('span').textContent = app.querySelector('.linea small').textContent;
+      c.querySelector('.sc-lema').textContent = app.querySelector('.linea small').textContent;
       document.body.appendChild(c);
-      requestAnimationFrame(function () { c.classList.add('ver'); });
-      try { sessionStorage.setItem('sofia-salto', JSON.stringify({ desde: 'portal', hacia: app.dataset.app, portal: true, t: Date.now() })); } catch (e) {}
-      setTimeout(function () { location.href = app.dataset.app + '/'; }, 650);
+      try {
+        sessionStorage.setItem(V.clave('sofia-salto'), JSON.stringify({ desde: 'portal', hacia: app.dataset.app, portal: true, t: Date.now() }));
+        sessionStorage.setItem('wayfar-cortinilla', JSON.stringify({ color: color, html: c.innerHTML, t: Date.now() }));
+      } catch (e) {}
+      setTimeout(function () { location.href = app.dataset.app + '/'; }, 450);
     }
     var apps = document.querySelectorAll('.app');
     Array.prototype.forEach.call(apps, function (app) {
@@ -473,7 +481,7 @@
       });
       app.querySelector('.tarjeta').addEventListener('click', function () { entrar(app); });
     });
-    window.addEventListener('pageshow', function (e) { if (e.persisted) Array.prototype.forEach.call(document.querySelectorAll('.cortina'), function (c) { c.remove(); }); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) Array.prototype.forEach.call(document.querySelectorAll('.sofia-cortinilla'), function (c) { c.remove(); }); });
   })();
   </script>
 </body>
