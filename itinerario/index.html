@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&family=Inter:wght@400;500;600;700&display=swap">
   <script>
     (function () {
-      var VERSION = '?v=202612011047'.slice(3);   // publicar.bat actualiza este número con los ?v=
+      var VERSION = '?v=202612011054'.slice(3);   // publicar.bat actualiza este número con los ?v=
       if (location.protocol.indexOf('http') !== 0) return;
       fetch('../version.txt', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
         v = (v || '').trim();
@@ -29,9 +29,9 @@
   <script>
     if (!window.ol) document.write('<script src="https://cdn.jsdelivr.net/npm/ol@10.5.0/dist/ol.js"><\/script>');
   </script>
-  <link rel="stylesheet" href="../comun/comun.css?v=202612011047">
-  <link rel="stylesheet" href="../explora/css/explora.css?v=202612011047">
-  <link rel="stylesheet" href="css/itinerario.css?v=202612011047">
+  <link rel="stylesheet" href="../comun/comun.css?v=202612011054">
+  <link rel="stylesheet" href="../explora/css/explora.css?v=202612011054">
+  <link rel="stylesheet" href="css/itinerario.css?v=202612011054">
   <script>/* Pantalla de carga traída de la página anterior: color de fondo desde el primer pintado */(function(){try{var c=JSON.parse(sessionStorage.getItem('wayfar-cortinilla'));if(c&&Date.now()-c.t<8000)document.documentElement.style.background=c.color;}catch(e){}})();</script>
 </head>
 <body>
@@ -104,8 +104,8 @@
     </div>
   </aside>
 
-  <script src="../comun/viaje.js?v=202612011047"></script>
-  <script src="../comun/comun.js?v=202612011047"></script>
-  <script src="js/itinerario.js?v=202612011047"></script>
+  <script src="../comun/viaje.js?v=202612011054"></script>
+  <script src="../comun/comun.js?v=202612011054"></script>
+  <script src="js/itinerario.js?v=202612011054"></script>
 </body>
 </html>
