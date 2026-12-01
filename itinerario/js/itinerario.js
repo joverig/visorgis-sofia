@@ -318,7 +318,7 @@
     cargarCapasDia(d);
     pintarPestanas();
     $('vista-paso').hidden = true; $('vista-dia').hidden = false;
-    $('d-fecha').textContent = d.titulo + ' de diciembre';
+    $('d-fecha').textContent = d.titulo + (window.VIAJE ? VIAJE.sufijoDia : ' de diciembre');
 
     $('d-lema').textContent = d.lema;
     const intro = $('d-intro'); intro.innerHTML = '';
@@ -484,6 +484,7 @@
 
   /* ---------- arranque ---------- */
   function diaInicial() {
+    if (window.VIAJE && !VIAJE.diaInicialHoy) return datos.dias[0];
     const hoy = new Date();
     const iso = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
     return datos.dias.find((d) => d.fecha === iso) || datos.dias[0];

@@ -8,14 +8,14 @@
   <meta name="theme-color" content="#a8322a">
   <meta name="description" content="WayFar · Sofía, Bulgaria: el viaje, los lugares, dónde comer y la historia de la ciudad.">
   <title>WayFar · Sofía</title>
-  <link rel="icon" href="comun/wayfar.svg?v=202612010128" type="image/svg+xml">
+  <link rel="icon" href="comun/wayfar.svg?v=202612010836" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&family=Inter:wght@400;500;600;700&display=swap">
   <script>
     // Recarga si el navegador tiene un portal antiguo en caché (version.txt cambia en cada publicación)
     (function () {
-      var VERSION = '?v=202612010128'.slice(3);
+      var VERSION = '?v=202612010836'.slice(3);
       if (location.protocol.indexOf('http') !== 0) return;
       fetch('version.txt', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
         v = (v || '').trim();
@@ -28,7 +28,7 @@
   </script>
   <style>
     :root { --papel: #f7f3eb; --fondo: #ece6da; --tinta: #1f2329; --suave: #625c52; --carmesi: #a8322a; --oro: #b8862b; --turquesa: #2f7f86; --linea: #ddd3c2;
-      --titulo: Fraunces, Georgia, serif; --texto: Inter, "Segoe UI", system-ui, sans-serif; }
+      --titulo: "Source Serif 4", Georgia, serif; --texto: Inter, "Segoe UI", system-ui, sans-serif; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: var(--texto); -webkit-font-smoothing: antialiased; }
     button { font: inherit; color: inherit; }
@@ -123,7 +123,7 @@
     <div class="foto" role="img" aria-label="Catedral de Alejandro Nevski, Sofía"></div>
     <a class="marca" href="./" aria-label="WayFar"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9l6 15 6-11 6 11 6-15" fill="none" stroke="#fffaf1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="9" r="3.4" fill="#f0c873"/></svg>WayFar</a>
     <a class="credito-foto" href="https://commons.wikimedia.org/wiki/File:AlexanderNevskyCathedral-Sofia-6.jpg" target="_blank" rel="noopener">Foto: MrPanyGoff · CC BY-SA</a>
-    <p class="destino">Sofía · 4 – 8 de diciembre</p>
+    <p class="destino" data-viaje="destino">Sofía · 4 – 8 de diciembre</p>
     <h1 id="saludo">Hola</h1>
     <form class="nombre-form" id="nombre-form" hidden>
       <input id="nombre-in" autocomplete="given-name" maxlength="24" placeholder="¿Cómo te llamas?" aria-label="Tu nombre">
@@ -140,8 +140,8 @@
       <ul>
         <li><span class="ic" data-ico="abrigo" aria-hidden="true"></span><span><b>Ropa de abrigo y calzado cómodo.</b> En diciembre Sofía ronda los cero grados y puede nevar; caminaréis muchos kilómetros sobre adoquines.</span></li>
         <li><span class="ic" data-ico="tiempo" aria-hidden="true"></span><span><b>El tiempo en Sofía</b> durante el viaje:<span class="dias" id="dias"><small>Cargando previsión…</small></span></span></li>
-        <li><span class="ic" data-ico="avion" aria-hidden="true"></span><span><b>Aeropuerto con dos horas de margen.</b> El vuelo FR6410 sale el viernes 4 a las 16:50 de la <b>Terminal 1</b> de Madrid-Barajas: estad allí a las 14:50. La vuelta, el martes 8 a las 17:25 desde la Terminal 2 de Sofía.</span></li>
-        <li><span class="ic" data-ico="euro" aria-hidden="true"></span><span><b>No hace falta cambiar moneda.</b> Bulgaria usa el euro desde el 1 de enero de 2026. Llevad algo de efectivo para bares pequeños y puestos; la tarjeta se acepta casi en todas partes.</span></li>
+        <li><span class="ic" data-ico="avion" aria-hidden="true"></span><span data-viaje="prep-vuelo"><b>Aeropuerto con dos horas de margen.</b> El vuelo FR6410 sale el viernes 4 a las 16:50 de la <b>Terminal 1</b> de Madrid-Barajas: estad allí a las 14:50. La vuelta, el martes 8 a las 17:25 desde la Terminal 2 de Sofía.</span></li>
+        <li><span class="ic" data-ico="euro" aria-hidden="true"></span><span><b>No hace falta cambiar moneda.</b> Bulgaria usa el euro desde el 1 de enero de 2026. Llevad algo de efectivo para bares pequeños y puestos; la tarjeta se acepta casi en todas partes. Propina habitual: en torno al 10 %.</span></li>
       </ul>
     </section>
 
@@ -157,9 +157,9 @@
           <div class="tarjeta">
         <div class="ilus" style="background:#f2e4dc">
           <svg viewBox="0 0 300 150" aria-hidden="true">
-            <g font-family="Fraunces, Georgia, serif" font-weight="700" text-anchor="middle">
+            <g font-family="'Source Serif 4', Georgia, serif" font-weight="700" text-anchor="middle">
               <g fill="#fffaf1" stroke="#ddd3c2"><rect x="34" y="30" width="38" height="44" rx="8"/><rect x="86" y="30" width="38" height="44" rx="8"/><rect x="138" y="30" width="38" height="44" rx="8" fill="#a8322a" stroke="#a8322a"/><rect x="190" y="30" width="38" height="44" rx="8"/><rect x="242" y="30" width="38" height="44" rx="8"/></g>
-              <g font-size="22" fill="#22262c"><text x="53" y="62">4</text><text x="105" y="62">5</text><text x="157" y="62" fill="#fff">6</text><text x="209" y="62">7</text><text x="261" y="62">8</text></g>
+              <g font-size="22" fill="#22262c"><text data-viaje="dia1" x="53" y="62">4</text><text data-viaje="dia2" x="105" y="62">5</text><text data-viaje="dia3" x="157" y="62" fill="#fff">6</text><text data-viaje="dia4" x="209" y="62">7</text><text data-viaje="dia5" x="261" y="62">8</text></g>
             </g>
             <path d="M40 112 C80 96, 110 128, 150 108 S220 92, 262 112" fill="none" stroke="#6e3828" stroke-width="3" stroke-dasharray="0.1 8" stroke-linecap="round"/>
             <g fill="#a8322a" stroke="#fff" stroke-width="2"><circle cx="40" cy="112" r="7"/><circle cx="150" cy="108" r="7"/><circle cx="262" cy="112" r="7"/></g>
@@ -167,7 +167,7 @@
         </div>
             <div class="cuerpo">
               <h2>Itinerario</h2>
-          <p>El plan del viaje día a día, del 4 al 8 de diciembre, con la excursión a Plovdiv: cada parada y cada camino en el mapa, con horarios, precios y una narración que lo cuenta todo.</p>
+          <p data-viaje="card-itinerario">El plan del viaje día a día, del 4 al 8 de diciembre, con la excursión a Plovdiv: cada parada y cada camino en el mapa, con horarios, precios y una narración que lo cuenta todo.</p>
           <div class="etiquetas"><span>Día a día</span><span>Narración</span><span>Plovdiv</span></div>
               <button class="entrar" type="button">Entrar en Itinerario</button>
             </div>
@@ -247,7 +247,7 @@
             </g>
             <g fill="#b8862b"><path d="M150 66 l7 7 -7 7 -7 -7z"/></g>
             <g fill="#a8322a"><circle cx="112" cy="73" r="4"/><circle cx="188" cy="73" r="4"/><circle cx="150" cy="42" r="4"/><circle cx="150" cy="104" r="4"/></g>
-            <text x="150" y="146" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="13" fill="#6b6458" font-style="italic">Serdica · Sredets · Sofya · София</text>
+            <text x="150" y="146" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="13" fill="#6b6458" font-style="italic">Serdica · Sredets · Sofya · София</text>
           </svg>
         </div>
             <div class="cuerpo">
@@ -294,23 +294,25 @@
     Tiempo: Open-Meteo · Imágenes: Esri, Maxar, Earthstar Geographics · Mapas: © OpenStreetMap contributors<br>Foto de cabecera: Catedral de Alejandro Nevski, <a href="https://commons.wikimedia.org/wiki/File:AlexanderNevskyCathedral-Sofia-6.jpg" target="_blank" rel="noopener">MrPanyGoff, Wikimedia Commons</a> (CC BY-SA)
   </footer>
 
-  <script src="comun/iconos.js?v=202612010128"></script>
+  <script src="comun/viaje.js?v=202612010836"></script>
+  <script src="comun/iconos.js?v=202612010836"></script>
   <script>
   (function () {
     var $ = function (id) { return document.getElementById(id); };
-    var CLAVE = 'wayfar-nombre';
-    var SALIDA = Date.parse('2026-12-04T15:50:00Z');   // FR6410, 16:50 en Madrid
-    var LLEGADA = Date.parse('2026-12-04T19:20:00Z');  // 21:20 en Sofía
-    var FIN = Date.parse('2026-12-08T19:10:00Z');      // vuelta en Madrid, 20:10
-    var leer = function () { try { return localStorage.getItem(CLAVE) || ''; } catch (e) { return ''; } };
+    var V = window.VIAJE;
+    var CLAVE = V.clave('wayfar-nombre');
+    var SALIDA = V.despegue();                         // ida: 16:50 en Madrid
+    var LLEGADA = SALIDA + 3.5 * 3600e3;               // 21:20 en Sofía
+    var FIN = SALIDA + (4 * 24 + 3 + 20 / 60) * 3600e3; // vuelta en Madrid, 20:10 del día 5
+    var leer = function () { if (V.nombreFijo) return V.nombreFijo; try { return localStorage.getItem(CLAVE) || ''; } catch (e) { return ''; } };
     var guardar = function (v) { try { v ? localStorage.setItem(CLAVE, v) : localStorage.removeItem(CLAVE); } catch (e) {} };
 
     /* ---------- saludo y cuenta atrás ---------- */
     function pintarSaludo() {
       var n = leer();
-      $('saludo').textContent = n ? 'Hola, ' + n : 'Hola';
+      $('saludo').textContent = n ? V.saludo + n : 'Hola';
       $('nombre-form').hidden = !!n;
-      $('cambiar').hidden = !n;
+      $('cambiar').hidden = !n || !!V.nombreFijo;
     }
     $('nombre-form').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -330,7 +332,7 @@
       } else if (ahora < LLEGADA) {
         $('resta').innerHTML = '<b>¡En el aire!</b> Aterrizáis en Sofía a las 21:20, hora local'; cuenta.innerHTML = '';
       } else if (ahora < FIN) {
-        var dia = Math.min(5, Math.floor((ahora - Date.parse('2026-12-03T22:00:00Z')) / 864e5) + 1);
+        var dia = Math.min(5, Math.floor((ahora - (SALIDA - 17 * 3600e3)) / 864e5) + 1);
         $('resta').innerHTML = 'Día <b>' + dia + ' de 5</b> en Sofía. Que lo disfrutéis'; cuenta.innerHTML = '';
       } else {
         $('resta').innerHTML = '<b>Bienvenidos a casa.</b> Gracias por viajar con WayFar'; cuenta.innerHTML = '';
@@ -348,11 +350,13 @@
         var d = j.daily;
         $('dias').innerHTML = d.time.map(function (f, i) {
           var dt = new Date(f + 'T12:00:00');
-          return '<div><small>' + DIAS[dt.getDay()] + ' ' + dt.getDate() + '</small><strong>' + WayFarIconos.tiempo(d.weather_code[i], 26) + '</strong>' +
+          var etq = /^\d{4}-/.test(f) ? DIAS[dt.getDay()] + ' ' + dt.getDate() : 'Día ' + f;
+          return '<div><small>' + etq + '</small><strong>' + WayFarIconos.tiempo(d.weather_code[i], 26) + '</strong>' +
             '<b>' + Math.round(d.temperature_2m_max[i]) + '°</b>' + Math.round(d.temperature_2m_min[i]) + '°</div>';
         }).join('') + (real ? '' : '<small style="align-self:center;padding:0 4px">Aún sin previsión para el viaje: estos son los próximos días.</small>');
       };
-      fetch(base + '&start_date=2026-12-04&end_date=2026-12-08').then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      if (V.tiempo.fijo) { pintar({ daily: V.tiempo.fijo }, true); return; }
+      fetch(base + '&start_date=' + V.tiempo.inicio + '&end_date=' + V.tiempo.fin).then(function (r) { if (!r.ok) throw 0; return r.json(); })
         .then(function (j) { pintar(j, true); })
         .catch(function () {
           fetch(base + '&forecast_days=5').then(function (r) { return r.json(); }).then(function (j) { pintar(j, false); })

@@ -158,7 +158,8 @@
 
 
   /* ---------- lugares visitados: un único almacén compartido por Explora e Itinerario ---------- */
-  const CLAVE_VISITADOS = 'sofia-viajando-visitados';
+  const VJ = window.VIAJE || { clave: (k) => k };
+  const CLAVE_VISITADOS = VJ.clave('sofia-viajando-visitados');
   const oyentesVisitados = [];
   function leerVisitados() { try { return new Set(JSON.parse(localStorage.getItem(CLAVE_VISITADOS)) || []); } catch (e) { return new Set(); } }
   const visitados = {
@@ -260,7 +261,7 @@
   /* ---------- ayudas para descubrir el mapa (pensadas sobre todo para el móvil) ---------- */
   // Aviso de primera visita: «toca un punto o un camino». Se cierra al tocar algo y no vuelve a salir.
   function pistaMapa(map, clave, texto) {
-    const k = 'sofia-pista-' + clave;
+    const k = VJ.clave('sofia-pista-' + clave);
     try { if (localStorage.getItem(k)) return; } catch (e) { return; }
     const d = document.createElement('div');
     d.className = 'pista-mapa';
@@ -385,7 +386,7 @@
     'en-el-tiempo': { nombre: 'Descubre Sofía', lema: 'Historia y curiosidades', color: '#6b4a7e',
       ico: '<g ' + BA + '><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g>' }
   };
-  const CLAVE_SALTO = 'sofia-salto';
+  const CLAVE_SALTO = VJ.clave('sofia-salto');
   const appDe = (url) => { const m = new URL(url, location.href).pathname.match(/\/([^/]+)\/(?:index\.html)?$/); return m && APPS[m[1]] ? m[1] : null; };
   const leerSalto = () => { try { return JSON.parse(sessionStorage.getItem(CLAVE_SALTO)); } catch (e) { return null; } };
   const guardarSalto = (v) => { try { v ? sessionStorage.setItem(CLAVE_SALTO, JSON.stringify(v)) : sessionStorage.removeItem(CLAVE_SALTO); } catch (e) { /* sin almacenamiento */ } };
@@ -487,7 +488,7 @@
   function demo(cfg) {
     let i = -1, vivo = true;
     document.querySelectorAll('.pista-mapa').forEach((d) => d.remove());
-    try { localStorage.setItem('sofia-pista-' + cfg.clave, '1'); } catch (e) { /* nada */ }
+    try { localStorage.setItem(VJ.clave('sofia-pista-' + cfg.clave), '1'); } catch (e) { /* nada */ }
     const capa = document.createElement('div'); capa.className = 'sofia-demo';
     capa.innerHTML = '<div class="sd-foco"></div><div class="sd-bocadillo" role="dialog" aria-live="polite"><span class="sd-flecha"></span>' +
       '<b class="sd-tit"></b><p class="sd-txt"></p><div class="sd-pie"><span class="sd-puntos"></span><button class="sd-saltar" type="button">Saltar</button><button class="sd-sig" type="button"></button></div></div>';
@@ -495,7 +496,7 @@
     const foco = capa.querySelector('.sd-foco'), boc = capa.querySelector('.sd-bocadillo'), flecha = capa.querySelector('.sd-flecha');
     const fin = async () => {
       if (!vivo) return; vivo = false;
-      try { localStorage.setItem('sofia-demo-' + cfg.clave, '1'); } catch (e) { /* nada */ }
+      try { localStorage.setItem(VJ.clave('sofia-demo-' + cfg.clave), '1'); } catch (e) { /* nada */ }
       capa.classList.add('fuera'); setTimeout(() => capa.remove(), 300);
       if (cfg.alFinal) cfg.alFinal();
     };
@@ -554,7 +555,7 @@
       contenedor.appendChild(b);
     }
     let visto = false;
-    try { visto = !!localStorage.getItem('sofia-demo-' + cfg.clave); } catch (e) { visto = true; }
+    try { visto = !!localStorage.getItem(VJ.clave('sofia-demo-' + cfg.clave)); } catch (e) { visto = true; }
     if (!visto) setTimeout(() => { if (!document.querySelector('.sofia-demo')) demo(cfg); }, document.querySelector('.sofia-cortinilla') ? 1900 : 900);
   }
   /* De una lista de coordenadas, la primera que se ve en el mapa sin quedar tapada por la hoja inferior */

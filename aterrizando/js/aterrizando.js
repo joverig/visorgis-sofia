@@ -3,7 +3,8 @@
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const D = window.ATERRIZA;
+  const VJ = window.VIAJE || {};
+  const D = Object.assign({}, window.ATERRIZA, VJ.aterriza || {});
   const TIPOS = { super: ['carro', 'Supermercados', '#5f7a34'], farmacia: ['cruz', 'Farmacias', '#2f7f86'], hospital: ['H', 'Urgencias', '#a8322a'],
     metro: ['M', 'Metro', '#6b4a7e'], bus: ['bus', 'Bus y tranvía', '#2f5d7c'] };
   /* Glifos blancos en SVG (24x24): se leen igual en todos los móviles, a diferencia de los emojis */
@@ -27,9 +28,8 @@
   const gmDir = (modo, o, d) => 'https://www.google.com/maps/dir/?api=1&travelmode=' + modo + (o ? '&origin=' + o[1] + ',' + o[0] : '') + '&destination=' + d[1] + ',' + d[0];
 
   function cuentaAtras() {
-    const salida = new Date('2026-12-04T16:50:00+01:00'), ahora = new Date();
-    const dias = Math.ceil((salida - ahora) / 86400000);
-    $('cuenta').textContent = dias > 1 ? 'Faltan ' + dias + ' días para despegar' : dias === 1 ? '¡Mañana despegáis!' : ahora < new Date('2026-12-09') ? '¡Ya estáis en Sofía!' : 'Viaje terminado. ¡Hasta la próxima!';
+    const salida = VJ.despegue ? VJ.despegue() : Date.parse('2026-12-04T15:50:00Z'), ms = salida - Date.now(), dias = Math.floor(ms / 864e5);
+    $('cuenta').textContent = ms > 2 * 864e5 ? 'Faltan ' + dias + ' días para despegar' : ms > 0 ? '¡Ya casi despegáis!' : ms > -4.2 * 864e5 ? '¡Ya estáis en Sofía!' : 'Viaje terminado. ¡Hasta la próxima!';
   }
   function vuelos() {
     const c = $('vuelos');
@@ -49,7 +49,7 @@
     $('direccion').textContent = D.casa.direccion;
     const dl = $('datos-casa');
     D.alojamiento.forEach(([k, v]) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd); });
-    $('casa-maps').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('ulitsa Sredna Gora 16, 1303 Sofia');
+    $('casa-maps').href = 'https://www.google.com/maps/search/?api=1&query=' + D.casa.coord[1] + ',' + D.casa.coord[0];
     $('ir-coche').href = gmDir('driving', D.aeropuerto.coord, D.casa.coord);
     $('ir-metro').href = gmDir('transit', D.aeropuerto.coord, D.casa.coord);
   }
@@ -126,6 +126,7 @@
     const [lon, lat] = D.casa.coord;
     const base = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FSofia';
     const cont = $('tiempo');
+    if (!cont) return;   // el tiempo se muestra en el portal
     try {
       let j = await fetch(base + '&start_date=2026-12-04&end_date=2026-12-08').then((r) => r.json());
       let titulo = '';
@@ -186,7 +187,7 @@
     const redondo = (n, arriba) => (arriba ? Math.ceil(n / 5) * 5 : Math.floor(n / 5) * 5);
     cont.innerHTML = html +
       '<div class="g-total"><span>Total por persona</span><strong>' + eur(redondo(tMin)) + ' – ' + eur(redondo(tMax, true)) + '</strong>' +
-      '<small>Para los siete: ' + eur(redondo(tMin * 7)) + ' – ' + eur(redondo(tMax * 7, true)) + '</small></div>' +
+      (VJ.personas ? '<small>Para los ' + VJ.personas + ': ' + eur(redondo(tMin * VJ.personas)) + ' – ' + eur(redondo(tMax * VJ.personas, true)) + '</small>' : '') + '</div>' +
       '<p class="nota">Lo opcional solo cuenta en la cifra alta. Sin contar Bar Petak ni las compras y caprichos. Precios orientativos: los de las entradas son los publicados; los de comer y beber, lo habitual en cada sitio.</p>';
   }
 
