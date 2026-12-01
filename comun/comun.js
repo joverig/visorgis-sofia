@@ -392,21 +392,39 @@
   const guardarSalto = (v) => { try { v ? sessionStorage.setItem(CLAVE_SALTO, JSON.stringify(v)) : sessionStorage.removeItem(CLAVE_SALTO); } catch (e) { /* sin almacenamiento */ } };
   const svgApp = (id, tam) => '<svg viewBox="0 0 24 24" width="' + tam + '" height="' + tam + '" aria-hidden="true">' + APPS[id].ico + '</svg>';
 
-  function salir(href) {
-    document.body.classList.add('sofia-saliendo');
-    setTimeout(() => { location.href = href; }, 220);
+  /* Pantalla de carga de una app. Al cambiar de app se pinta en la página de salida y se guarda (CLAVE_CORTINILLA)
+   * para que la página de llegada la muestre desde el primer instante, sin pantallazo ni fundido de entrada. */
+  const CLAVE_CORTINILLA = 'wayfar-cortinilla';
+  const htmlCortinilla = (id, desde) => '<div class="sc-caja"><span class="sc-ico">' + svgApp(id, 44) + '</span><strong>' + APPS[id].nombre +
+    '</strong><span class="sc-lema">' + APPS[id].lema + '</span>' + (desde && APPS[desde] ? '<small>Vienes de ' + APPS[desde].nombre + '</small>' : '') + '</div>';
+  function salir(href, destino, desde) {
+    if (!destino || !APPS[destino]) {                      // al menú: fundido simple
+      document.body.classList.add('sofia-saliendo');
+      setTimeout(() => { location.href = href; }, 220);
+      return;
+    }
+    const c = document.createElement('div');
+    c.className = 'sofia-cortinilla'; c.style.background = APPS[destino].color;
+    c.style.animationDuration = '.2s';
+    c.innerHTML = htmlCortinilla(destino, desde);
+    document.body.appendChild(c);
+    try { sessionStorage.setItem(CLAVE_CORTINILLA, JSON.stringify({ color: APPS[destino].color, html: c.innerHTML, t: Date.now() })); } catch (e) { /* sin almacenamiento */ }
+    setTimeout(() => { location.href = href; }, 260);
   }
   function cortinilla(id, desde) {
-    const a = APPS[id], c = document.createElement('div');
-    c.className = 'sofia-cortinilla'; c.style.background = a.color;
-    c.innerHTML = '<div class="sc-caja"><span class="sc-ico">' + svgApp(id, 44) + '</span><strong></strong><span class="sc-lema"></span>' +
-      (desde ? '<small></small>' : '') + '</div>';
-    c.querySelector('strong').textContent = a.nombre;
-    c.querySelector('.sc-lema').textContent = a.lema;
-    if (desde) c.querySelector('small').textContent = 'Vienes de ' + APPS[desde].nombre;
-    document.body.appendChild(c);
-    const quitar = () => { if (!c.parentNode) return; c.classList.add('fuera'); setTimeout(() => c.remove(), 450); };
-    c.onclick = quitar; setTimeout(quitar, 1300);
+    let c = document.getElementById('sofia-llegada'), espera = 900;   // ya pintada por la cabecera de la página
+    if (!c) {
+      c = document.createElement('div');
+      c.className = 'sofia-cortinilla'; c.style.background = APPS[id].color;
+      c.innerHTML = htmlCortinilla(id, desde);
+      document.body.appendChild(c); espera = 1300;
+    }
+    const quitar = () => {
+      if (!c.parentNode || c.classList.contains('fuera')) return;
+      c.classList.add('fuera'); document.documentElement.style.background = '';
+      setTimeout(() => c.remove(), 450);
+    };
+    c.onclick = quitar; setTimeout(quitar, espera);
   }
   function botonVolver(s) {
     const a = APPS[s.desde], b = document.createElement('div');
@@ -415,7 +433,7 @@
     b.innerHTML = '<a><span class="sv-ico">' + svgApp(s.desde, 16) + '</span><span class="sv-txt">Volver a <b></b></span></a><button type="button" aria-label="Quitar">✕</button>';
     b.querySelector('b').textContent = a.nombre;
     const enlace = b.querySelector('a'); enlace.href = s.url;
-    enlace.onclick = (e) => { e.preventDefault(); guardarSalto({ desde: s.hacia, hacia: s.desde, regreso: true, t: Date.now() }); salir(s.url); };
+    enlace.onclick = (e) => { e.preventDefault(); guardarSalto({ desde: s.hacia, hacia: s.desde, regreso: true, t: Date.now() }); salir(s.url, s.desde, null); };
     b.querySelector('button').onclick = () => { guardarSalto(null); b.classList.add('fuera'); setTimeout(() => b.remove(), 300); };
     document.body.appendChild(b);
     requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add('visible')));
@@ -433,9 +451,11 @@
       if (destino === aqui) return;
       e.preventDefault();
       guardarSalto({ desde: aqui, url: location.href, hacia: destino, t: Date.now() });
-      salir(u.href);
+      salir(u.href, destino, aqui);
     }, true);
     const s = leerSalto();
+    const llegada = document.getElementById('sofia-llegada');
+    if (llegada && (!s || s.hacia !== aqui)) cortinilla(aqui, null);   // pantalla traída sin salto registrado: se retira igual
     if (s && s.portal) { guardarSalto(null); if (s.hacia === aqui && Date.now() - s.t < 60e3) cortinilla(aqui, null); return; }
     if (!s || s.hacia !== aqui || Date.now() - s.t > 6 * 3600e3) { if (s && s.desde === aqui) guardarSalto(null); return; }
     if (!s.vista) { cortinilla(aqui, s.regreso ? null : s.desde); s.vista = true; guardarSalto(s.regreso ? null : s); }

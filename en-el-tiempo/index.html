@@ -19,7 +19,7 @@
     // Si el navegador tiene guardado un index.html antiguo, recarga con la versión publicada
     // (GitHub Pages deja la página en caché unos minutos). VERSION se actualiza en cada publicación.
     (function () {
-      var VERSION = '202611250130';
+      var VERSION = '?v=202612010852'.slice(3);   // publicar.bat actualiza este número con los ?v=
       if (location.protocol.indexOf('http') !== 0) return;
       fetch('../version.txt', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
         v = (v || '').trim();
@@ -37,10 +37,12 @@
       document.write('<script src="https://cdn.jsdelivr.net/npm/ol@10.5.0/dist/ol.js"><\/script>');
     }
   </script>
-  <link rel="stylesheet" href="../comun/comun.css?v=202612010846">
-  <link rel="stylesheet" href="css/visor.css?v=202612010846">
+  <link rel="stylesheet" href="../comun/comun.css?v=202612010852">
+  <link rel="stylesheet" href="css/visor.css?v=202612010852">
+  <script>/* Pantalla de carga traída de la página anterior: color de fondo desde el primer pintado */(function(){try{var c=JSON.parse(sessionStorage.getItem('wayfar-cortinilla'));if(c&&Date.now()-c.t<8000)document.documentElement.style.background=c.color;}catch(e){}})();</script>
 </head>
 <body>
+  <script>(function(){try{var c=JSON.parse(sessionStorage.getItem('wayfar-cortinilla'));sessionStorage.removeItem('wayfar-cortinilla');if(!c||Date.now()-c.t>8000)return;var d=document.createElement('div');d.id='sofia-llegada';d.className='sofia-cortinilla quieta';d.style.background=c.color;d.innerHTML=c.html;document.body.appendChild(d);}catch(e){}})();</script>
   <div id="mapa"></div>
 
   <header class="cabecera">
@@ -108,9 +110,9 @@
     </div>
   </footer>
 
-  <script src="../comun/viaje.js?v=202612010846"></script>
-  <script src="../comun/comun.js?v=202612010846"></script>
-  <script src="js/capas.js?v=202612010846"></script>
-  <script src="js/visor.js?v=202612010846"></script>
+  <script src="../comun/viaje.js?v=202612010852"></script>
+  <script src="../comun/comun.js?v=202612010852"></script>
+  <script src="js/capas.js?v=202612010852"></script>
+  <script src="js/visor.js?v=202612010852"></script>
 </body>
 </html>
