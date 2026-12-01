@@ -50,6 +50,9 @@ Explora se edita directamente en sus geojson (su generador `gen_todo.py` apunta 
 - Si un texto nuevo del itinerario real incluye datos personales, añadir su reemplazo en `config_viaje.json` de la demo.
 - `.git/info/exclude` (solo en la carpeta real) guarda restos locales antiguos.
 
+## Registro de uso (solo desarrolladores)
+`www/comun/registro.js` envía a una hoja de Google (Apps Script `herramientas/registro/hoja_google.gs`) quién escribe su nombre y quién abre cada app (una vez por app y sesión), con `entorno` real/demo. Dirección `/exec` en `VIAJE.registro` (null = no envía). Se consulta con `5_Ver_registro.bat` usando la clave de `herramientas/registro/clave.txt` (**nunca** a GitHub ni al chat).
+
 ## Publicar
 `publicar.bat ["mensaje"]` en la carpeta del entorno (lo lanza el usuario; desde PowerShell, `.\publicar.bat`). Detecta la rama:
 1. Sube la versión (`AAAAMMDDhhmm`) en los `?v=` de los html de `www` y en `www/version.txt`.

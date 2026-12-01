@@ -32,3 +32,6 @@ desktop.ini
 .DS_Store
 .vscode/
 .idea/
+# Registro de uso: clave secreta de lectura y copias descargadas (solo en este ordenador)
+/herramientas/registro/clave.txt
+/herramientas/registro/registro.csv

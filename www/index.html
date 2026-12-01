@@ -346,6 +346,7 @@
   </footer>
 
   <script src="comun/viaje.js?v=202612011054"></script>
+  <script src="comun/registro.js?v=202612011054"></script>
   <script src="comun/iconos.js?v=202612011054"></script>
   <script>
   (function () {
@@ -385,7 +386,9 @@
       e.preventDefault();
       var v = $('bv-nombre').value.trim().replace(/\s+/g, ' ');
       if (!v) return;
-      guardar(v.charAt(0).toUpperCase() + v.slice(1)); pintarSaludo(); cerrarBienvenida();
+      v = v.charAt(0).toUpperCase() + v.slice(1);
+      guardar(v); pintarSaludo(); cerrarBienvenida();
+      if (window.WayFarRegistro) WayFarRegistro.enviar('nombre nuevo', v);
     });
     $('cambiar').onclick = function () { bv.onclick = null; $('bv-nombre').value = ''; $('bv-ok').disabled = true; abrirBienvenida(true); };
     abrirBienvenida(!leer());

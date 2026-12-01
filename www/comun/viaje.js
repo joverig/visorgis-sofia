@@ -13,6 +13,7 @@ window.VIAJE = {
   sufijoDia: ' de diciembre',          // «Sábado 5» + « de diciembre»
   personas: 7,                         // para el total del grupo en Gastos (null = no se muestra)
   tiempo: { inicio: '2026-12-04', fin: '2026-12-08', fijo: null },   // fijo: previsión de ejemplo
+  registro: 'https://script.google.com/macros/s/AKfycbyLLrlcPudFnKTtUbtzpXds8oCTJ-65Ldrc2ATxFBOWwyOhfVZMGGgy4X8qqniFzQJtRA/exec',   // dirección /exec de la hoja de registro de uso (null = no se envía nada)
   aterriza: null,                      // sustituye datos de Aterrizamos (casa, vuelos)
   textos: {}                           // [data-viaje="clave"] → HTML alternativo
 };
