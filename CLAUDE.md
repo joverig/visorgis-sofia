@@ -38,12 +38,24 @@ Explora se edita directamente en sus geojson (su generador `gen_todo.py` apunta 
 - `4_Generar_audios.bat` (lo lanza el usuario; tarda). Usa `voz/config.json` y la clave en `voz/azure.txt` (**nunca** a GitHub ni al chat).
 - Cada audio se identifica por hash SHA1 de `voz|estilo|rate|pitch|texto` (16 hex en mayúsculas) guardado en `voz/generados.json`. Si un texto cambia, su audio queda obsoleto: quitarlo de `www/<app>/audio/manifest.json` hasta regenerarlo para que no suene un audio equivocado.
 
+## Entornos (un solo repo, dos ramas)
+| Entorno | Carpeta | Rama | Repo / web |
+|---|---|---|---|
+| App real | `C:\Trabajo\VisorGISSofia` | `main` | `origin` = joverig/visorgis-sofia → https://joverig.github.io/visorgis-sofia/ |
+| Demo atemporal | `C:\Trabajo\WayFar-demo` (worktree) | `demo` | `demo` = joverig/wayfar-demo → https://joverig.github.io/wayfar-demo/ |
+- El usuario indica el entorno: «Real:», «Demo:», «Ambas:» (sin indicar = Real).
+- Diseño y funcionalidad SIEMPRE en `main`. La demo solo cambia su configuración: `www/comun/viaje.js` (saludo, despegue, tiempo, claves, vuelos, alojamiento, textos `data-viaje`) y `herramientas/itinerario/config_viaje.json` (títulos «Día N» y reemplazos de texto). Esos archivos y el itinerario generado tienen `merge=ours` en la rama demo.
+- Lo que difiere entre entornos se lee de `window.VIAJE` (viaje.js); en el HTML, textos alternativos con `data-viaje="clave"`. Opción nueva en viaje.js de main → añadirla también al viaje.js de la demo.
+- `traer_cambios_de_main.bat` (solo en la carpeta demo): `git merge -X theirs main` + regenera el itinerario con config_viaje.json + commit.
+- Si un texto nuevo del itinerario real incluye datos personales, añadir su reemplazo en `config_viaje.json` de la demo.
+- `.git/info/exclude` (solo en la carpeta real) guarda restos locales antiguos.
+
 ## Publicar
-1. Subir la versión: sustituir el número antiguo por el nuevo (formato `AAAAMMDDhhmm`) en todo `www` (`?v=` de los html) y en `www/version.txt`.
-2. Commit y push a `main` (proyecto completo).
-3. Rama `gh-pages` = copia exacta de `www/` + `.nojekyll`. Commit y push.
-4. Mensajes de commit terminados con las líneas de atribución de Claude que indique la sesión.
-5. Probar en local: `Arrancar_visor.bat` (o `python -m http.server` dentro de `www`).
+`publicar.bat ["mensaje"]` en la carpeta del entorno (lo lanza el usuario; desde PowerShell, `.\publicar.bat`). Detecta la rama:
+1. Sube la versión (`AAAAMMDDhhmm`) en los `?v=` de los html de `www` y en `www/version.txt`.
+2. Commit y push de la rama a `main` de su repo (main→origin, demo→demo). Si el historial remoto no encaja: en demo pide escribir SI para sustituirlo; en main se para.
+3. `gh-pages` del repo = copia exacta de `www/` + `.nojekyll`.
+Commits con las líneas de atribución de Claude que indique la sesión. Probar en local: `Arrancar_visor.bat` o `python -m http.server` en `www`.
 
 ## Reglas
 - No publicar números de reserva, nombres de pasajeros ni datos personales. No poner el email del usuario en URLs ni User-Agent.
