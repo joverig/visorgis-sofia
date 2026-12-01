@@ -3,14 +3,14 @@
 .dias { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
 .dias button { border: 1px solid var(--linea); background: #fffaf1; border-radius: 12px; padding: 5px 0 6px; cursor: pointer; font-family: inherit; color: var(--tinta); line-height: 1.1; }
 .dias button small { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--suave); }
-.dias button b { font: 700 20px Fraunces, Georgia, serif; }
+.dias button b { font: 700 20px "Source Serif 4", Georgia, serif; }
 .dias button.activo { background: var(--carmesi); border-color: var(--carmesi); color: #fff; }
 .dias button.activo small { color: rgba(255,255,255,.8); }
-#vista-dia h2, #vista-paso h2 { font: 700 27px/1.1 Fraunces, Georgia, serif; margin: 8px 0 4px; }
+#vista-dia h2, #vista-paso h2 { font: 700 27px/1.1 "Source Serif 4", Georgia, serif; margin: 8px 0 4px; }
 .zona { display: inline-flex; border: 1px solid var(--linea); border-radius: 16px; overflow: hidden; margin: 4px 0 6px; }
 .zona button { border: 0; background: #fffaf1; padding: 5px 12px; font: 600 12.5px inherit; font-family: inherit; cursor: pointer; color: var(--tinta); }
 .zona button.activo { background: var(--turquesa); color: #fff; }
-.pasos-tit { font: 700 19px Fraunces, Georgia, serif; margin: 14px 0 6px; padding-top: 12px; border-top: 1px solid var(--linea); }
+.pasos-tit { font: 700 19px "Source Serif 4", Georgia, serif; margin: 14px 0 6px; padding-top: 12px; border-top: 1px solid var(--linea); }
 .pasos { list-style: none; margin: 0; padding: 0; position: relative; }
 .pasos li { cursor: pointer; }
 /* Etiqueta «Ver ›»: deja claro que cada parada y camino abre su ficha */

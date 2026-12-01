@@ -8,7 +8,7 @@
 .foto { height: 130px; border-radius: 12px; margin: 6px 0 10px; display: grid; place-items: center;
   background: radial-gradient(circle at 30% 30%, #f1e3c6, #e3cfa8 60%, #d7bf93); position: relative; overflow: hidden; }
 .foto svg { width: 84px; height: 84px; opacity: .75; }
-.foto .letra { position: absolute; right: 12px; bottom: 6px; font: 700 34px Fraunces, Georgia, serif; color: rgba(122, 31, 25, .35); }
+.foto .letra { position: absolute; right: 12px; bottom: 6px; font: 700 34px "Source Serif 4", Georgia, serif; color: rgba(122, 31, 25, .35); }
 .datos-rest { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 14px; color: var(--suave); margin-bottom: 8px; }
 .datos-rest .nota { font-weight: 700; color: var(--tinta); }
 .datos-rest .nota b { color: var(--oro); }

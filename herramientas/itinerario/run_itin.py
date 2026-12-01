@@ -107,6 +107,24 @@ for mod in ('d1_vie', 'd2_sab', 'd3_dom', 'd4_lun', 'd5_mar'):
     D['pasos'] = pasos
     dias.append(D)
 lug = {k: {'nombre': NOMBRES[k], 'coord': list(C[k])} for k in NOMBRES}
+# Versión del viaje: la rama demo tiene config_viaje.json (títulos «Día N» y textos sin datos reales); main no lo tiene.
+CFG = json.load(open('config_viaje.json', encoding='utf-8')) if os.path.exists('config_viaje.json') else {}
+if CFG:
+    def tx(o):
+        if isinstance(o, str):
+            for x, y in CFG.get('reemplazos', []): o = o.replace(x, y)
+            return o
+        if isinstance(o, list): return [tx(x) for x in o]
+        if isinstance(o, dict): return {k: tx(v) for k, v in o.items()}
+        return o
+    TIT = CFG.get('titulos', {})
+    for d in dias:
+        if d['id'] in TIT: d['titulo'] = TIT[d['id']]
+    for v in voz:
+        did = v['id'].split('-')[1]
+        if v['id'].endswith('-intro') and did in TIT: v['texto'] = v['texto'].replace(MESES[did], TIT[did], 1)
+    dias, voz, lug = tx(dias), tx(voz), tx(lug)
+    print('versión:', CFG.get('nombre', 'config_viaje.json'))
 os.makedirs(W + '/itinerario/datos', exist_ok=True)
 json.dump({'dias': dias, 'lugares': lug}, open(W + '/itinerario/datos/itinerario.json', 'w'), ensure_ascii=False)
 json.dump(voz, open(vz + 'itinerario.json', 'w'), ensure_ascii=False, indent=1)
