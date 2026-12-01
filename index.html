@@ -8,14 +8,14 @@
   <meta name="theme-color" content="#a8322a">
   <meta name="description" content="WayFar · Sofía, Bulgaria: el viaje, los lugares, dónde comer y la historia de la ciudad.">
   <title>WayFar · Sofía</title>
-  <link rel="icon" href="comun/wayfar.svg?v=202612010852" type="image/svg+xml">
+  <link rel="icon" href="comun/wayfar.svg?v=202612010903" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&family=Inter:wght@400;500;600;700&display=swap">
   <script>
     // Recarga si el navegador tiene un portal antiguo en caché (version.txt cambia en cada publicación)
     (function () {
-      var VERSION = '?v=202612010852'.slice(3);
+      var VERSION = '?v=202612010903'.slice(3);
       if (location.protocol.indexOf('http') !== 0) return;
       fetch('version.txt', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
         v = (v || '').trim();
@@ -98,6 +98,15 @@
     .dias { display: flex; gap: 5px; margin-top: 8px; }
     .dias button { flex: 1; min-width: 0; text-align: center; background: #fff; border: 1px solid var(--linea); border-radius: 10px; padding: 6px 2px; font-size: 11.5px; line-height: 1.35; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
     .dias button[aria-selected="true"] { border-color: var(--carmesi); box-shadow: 0 0 0 2px rgba(168,50,42,.18); }
+    .ver-detalle { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; margin-top: 8px; padding: 9px 12px; border: 1.5px dashed rgba(168,50,42,.4);
+      border-radius: 10px; background: #fffaf3; color: var(--carmesi); font: inherit; font-size: 13.5px; font-weight: 600; text-align: left; cursor: pointer; }
+    .ver-detalle small { display: block; font-weight: 400; color: var(--suave); font-size: 12px; }
+    .ver-detalle svg { flex: none; transition: transform .25s; }
+    .abierto .ver-detalle { border-style: solid; }
+    .abierto .ver-detalle svg { transform: rotate(180deg); }
+    .plegable { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+    .abierto .plegable { grid-template-rows: 1fr; }
+    .plegable > div { overflow: hidden; }
     .detalle { margin-top: 8px; background: #fff; border: 1px solid var(--linea); border-radius: 12px; padding: 12px 14px; }
     .detalle h3 { margin: 0 0 8px; font-family: var(--titulo); font-size: 17px; font-weight: 600; }
     .detalle dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0; font-size: 13.5px; }
@@ -336,8 +345,8 @@
     Tiempo: Open-Meteo · Imágenes: Esri, Maxar, Earthstar Geographics · Mapas: © OpenStreetMap contributors<br>Foto de cabecera: Catedral de Alejandro Nevski, <a href="https://commons.wikimedia.org/wiki/File:AlexanderNevskyCathedral-Sofia-6.jpg" target="_blank" rel="noopener">MrPanyGoff, Wikimedia Commons</a> (CC BY-SA)
   </footer>
 
-  <script src="comun/viaje.js?v=202612010852"></script>
-  <script src="comun/iconos.js?v=202612010852"></script>
+  <script src="comun/viaje.js?v=202612010903"></script>
+  <script src="comun/iconos.js?v=202612010903"></script>
   <script>
   (function () {
     var $ = function (id) { return document.getElementById(id); };
@@ -422,7 +431,6 @@
         return largo ? DIAS_L[dt.getDay()] + ' ' + dt.getDate() : DIAS[dt.getDay()] + ' ' + dt.getDate();
       };
       function detalle(i) {
-        Array.prototype.forEach.call($('dias').querySelectorAll('button'), function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
         var filas = [];
         var fila = function (t, v) { filas.push('<dt>' + t + '</dt><dd>' + v + '</dd>'); };
         fila('Temperatura', r0(D.temperature_2m_max[i]) + '° <small>máx.</small> · ' + r0(D.temperature_2m_min[i]) + '° <small>mín.</small>');
@@ -435,7 +443,7 @@
         var pie = modo === 'ejemplo' ? '<span>Datos de ejemplo</span>' :
           '<span>' + (modo === 'proximos' ? 'Aún no hay previsión para el viaje: son los próximos días.' : 'Previsión para el centro de Sofía.') + '</span>' +
           '<a class="fuente" href="' + FUENTE + '" target="_blank" rel="noopener">Fuente: Open-Meteo ›</a>';
-        $('dia-detalle').innerHTML = '<div class="detalle" role="tabpanel"><h3>' + etiqueta(D.time[i], true) + ' · ' + cielo(D.weather_code[i]) + '</h3><dl>' + filas.join('') + '</dl><div class="pie">' + pie + '</div></div>';
+        $('detalle-dia').innerHTML = '<div class="detalle" role="tabpanel"><h3>' + etiqueta(D.time[i], true) + ' · ' + cielo(D.weather_code[i]) + '</h3><dl>' + filas.join('') + '</dl><div class="pie">' + pie + '</div></div>';
       }
       function pintar(j, m) {
         D = j.daily; modo = m;
@@ -443,9 +451,26 @@
           return '<button type="button" role="tab" aria-selected="false"><small>' + etiqueta(f) + '</small><strong>' + WayFarIconos.tiempo(D.weather_code[i], 26) + '</strong>' +
             '<b>' + r0(D.temperature_2m_max[i]) + '°</b>' + r0(D.temperature_2m_min[i]) + '°</button>';
         }).join('');
-        Array.prototype.forEach.call($('dias').querySelectorAll('button'), function (b, i) { b.onclick = function () { detalle(i); }; });
+        // Detalle plegado: se abre con el botón o tocando un día; se cierra con el botón o tocando otra vez el día elegido
+        var caja = $('dia-detalle');
+        caja.innerHTML = '<button type="button" class="ver-detalle" aria-expanded="false" aria-controls="panel-tiempo"><span class="vd-txt">Ver más datos del tiempo</span>' +
+          '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+          '<div class="plegable" id="panel-tiempo"><div id="detalle-dia"></div></div>';
+        var botones = $('dias').querySelectorAll('button'), toggle = caja.querySelector('.ver-detalle'), abierto = false;
         var hoy = new Date(), iso = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
-        detalle(Math.max(0, D.time.indexOf(iso)));
+        var sel = Math.max(0, D.time.indexOf(iso));
+        var marcar = function () { Array.prototype.forEach.call(botones, function (b, k) { b.setAttribute('aria-selected', abierto && k === sel ? 'true' : 'false'); }); };
+        var abrir = function (i) {
+          sel = i; detalle(i); abierto = true; caja.classList.add('abierto'); toggle.setAttribute('aria-expanded', 'true');
+          toggle.querySelector('.vd-txt').textContent = 'Ocultar los datos del tiempo'; marcar();
+        };
+        var cerrar = function () {
+          abierto = false; caja.classList.remove('abierto'); toggle.setAttribute('aria-expanded', 'false');
+          toggle.querySelector('.vd-txt').textContent = 'Ver más datos del tiempo'; marcar();
+        };
+        Array.prototype.forEach.call(botones, function (b, i) { b.onclick = function () { if (abierto && sel === i) cerrar(); else abrir(i); }; });
+        toggle.onclick = function () { if (abierto) cerrar(); else abrir(sel); };
+        detalle(sel); marcar();
       }
       if (V.tiempo.fijo) { pintar({ daily: V.tiempo.fijo }, 'ejemplo'); return; }
       fetch(base + '&start_date=' + V.tiempo.inicio + '&end_date=' + V.tiempo.fin).then(function (r) { if (!r.ok) throw 0; return r.json(); })
