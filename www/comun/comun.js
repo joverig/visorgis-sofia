@@ -378,9 +378,9 @@
       ico: '<g ' + BA + '><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8" stroke-dasharray="2.6 2.4"/></g>' },
     explora: { nombre: 'Explora Sofía', lema: 'Lugares, historia y caminos a pie', color: '#2f7f86',
       ico: '<g ' + BA + '><circle cx="12" cy="12" r="9"/></g><path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4z" fill="#fff"/>' },
-    comer: { nombre: 'Comer en Sofía', lema: 'Dónde comer y qué pedir', color: '#7a1f19',
+    comer: { nombre: 'Comer en Sofía', lema: 'Dónde comer y qué pedir', color: '#b07a1e',
       ico: '<g ' + BA + '><path d="M5.5 3v5.5a3 3 0 0 0 6 0V3M8.5 3v5.5M8.5 11.5V21M18 21V3c-2.3 1.3-3.5 4.2-3.5 7.8 0 2 1.4 3 3.5 3"/></g>' },
-    aterrizando: { nombre: 'Aterrizamos', lema: 'Vuelos, traslado, casa y gastos', color: '#2f5d7c',
+    aterrizando: { nombre: 'Aterrizamos', lema: 'Vuelos, traslado, casa y gastos', color: '#4b5563',
       ico: '<path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0v5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z" fill="#fff"/>' },
     'en-el-tiempo': { nombre: 'Descubre Sofía', lema: 'Historia y curiosidades', color: '#6b4a7e',
       ico: '<g ' + BA + '><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g>' }

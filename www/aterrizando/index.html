@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#a8322a">
   <meta name="description" content="Todo para llegar a Sofía: vuelos, cómo ir del aeropuerto a casa, servicios cercanos y el tiempo.">
-  <title>Aterrizando en Sofía</title>
+  <title>Aterrizamos en Sofía</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap">
@@ -29,14 +29,14 @@
   <script>
     if (!window.ol) document.write('<script src="https://cdn.jsdelivr.net/npm/ol@10.5.0/dist/ol.js"><\/script>');
   </script>
-  <link rel="stylesheet" href="../comun/comun.css?v=202612010045">
-  <link rel="stylesheet" href="css/aterrizando.css?v=202612010045">
+  <link rel="stylesheet" href="../comun/comun.css?v=202612010128">
+  <link rel="stylesheet" href="css/aterrizando.css?v=202612010128">
 </head>
 <body>
   <header class="cab">
     <div class="cab-in">
       <nav class="cab-nav"></nav>
-      <h1>Aterrizando <span>en Sofía</span></h1>
+      <h1>Aterrizamos <span>en Sofía</span></h1>
       <p class="lema">Del avión a la puerta de casa: vuelos, traslado, lo que tenéis cerca y el tiempo que os espera.</p>
       <p class="cuenta" id="cuenta"></p>
       <p class="toca">Toca cada tarjeta para desplegarla.</p>
@@ -45,14 +45,14 @@
 
   <main>
     <details class="tarjeta" id="t-vuelos">
-      <summary><span class="ico-tarjeta" aria-hidden="true">✈</span><span class="cab-tarjeta"><h2>Los vuelos</h2></span><span class="flecha-tarjeta" aria-hidden="true"></span></summary>
+      <summary><span class="ico-tarjeta" data-ico="avion" aria-hidden="true"></span><span class="cab-tarjeta"><h2>Los vuelos</h2></span><span class="flecha-tarjeta" aria-hidden="true"></span></summary>
       <div class="contenido">
       <div class="vuelos" id="vuelos"></div>
     </div>
     </details>
 
     <details class="tarjeta destacada" id="t-traslado">
-      <summary><span class="ico-tarjeta" aria-hidden="true">🚕</span><span class="cab-tarjeta"><h2>Del aeropuerto a casa</h2></span><span class="flecha-tarjeta" aria-hidden="true"></span></summary>
+      <summary><span class="ico-tarjeta" data-ico="coche" aria-hidden="true"></span><span class="cab-tarjeta"><h2>Del aeropuerto a casa</h2></span><span class="flecha-tarjeta" aria-hidden="true"></span></summary>
       <div class="contenido">
       <p class="recomendacion"><b>Lo más práctico:</b> con siete personas, maletas facturadas y aterrizando a las 21:20, lo más cómodo y rápido son <b>dos taxis oficiales</b> desde el mostrador de la Terminal 2: unos 20 minutos y 13-14 € por taxi (unos 4 € por persona). Si preferís ahorrar, el metro M4 os deja a cinco minutos de casa por 0,80 €.</p>
       <div class="opciones">
@@ -92,7 +92,7 @@
     </details>
 
     <details class="tarjeta" id="t-casa">
-      <summary><span class="ico-tarjeta" aria-hidden="true">⌂</span><span class="cab-tarjeta"><h2>La casa</h2></span><span class="flecha-tarjeta" aria-hidden="true"></span></summary>
+      <summary><span class="ico-tarjeta" data-ico="casa" aria-hidden="true"></span><span class="cab-tarjeta"><h2>La casa</h2></span><span class="flecha-tarjeta" aria-hidden="true"></span></summary>
       <div class="contenido">
       <p class="direccion" id="direccion"></p>
       <dl class="datos-casa" id="datos-casa"></dl>
@@ -103,7 +103,7 @@
     </details>
 
     <details class="tarjeta" id="t-cerca">
-      <summary><span class="ico-tarjeta" aria-hidden="true">📍</span><span class="cab-tarjeta"><h2>Cerca de casa</h2></span><span class="flecha-tarjeta" aria-hidden="true"></span></summary>
+      <summary><span class="ico-tarjeta" data-ico="pin" aria-hidden="true"></span><span class="cab-tarjeta"><h2>Cerca de casa</h2></span><span class="flecha-tarjeta" aria-hidden="true"></span></summary>
       <div class="contenido">
       <div class="filtros" id="filtros"></div>
       <div class="mapa-caja">
@@ -119,7 +119,7 @@
     </details>
 
     <details class="tarjeta" id="t-tiempo">
-      <summary><span class="ico-tarjeta" aria-hidden="true">🌤</span><span class="cab-tarjeta"><h2>El tiempo en Sofía, 4-8 de diciembre</h2></span><span class="flecha-tarjeta" aria-hidden="true"></span></summary>
+      <summary><span class="ico-tarjeta" data-ico="tiempo" aria-hidden="true"></span><span class="cab-tarjeta"><h2>El tiempo en Sofía, 4-8 de diciembre</h2></span><span class="flecha-tarjeta" aria-hidden="true"></span></summary>
       <div class="contenido">
       <div class="tiempo" id="tiempo"><p class="nota">Cargando la previsión…</p></div>
       <p class="nota" id="tiempo-nota">Previsión para el centro de Sofía. Es invierno: abrigo, gorro y calzado que no resbale.</p>
@@ -127,7 +127,7 @@
     </details>
 
     <details class="tarjeta" id="t-gastos">
-      <summary><span class="ico-tarjeta" aria-hidden="true">💶</span><span class="cab-tarjeta"><h2>Gastos</h2></span><span class="flecha-tarjeta" aria-hidden="true"></span></summary>
+      <summary><span class="ico-tarjeta" data-ico="euro" aria-hidden="true"></span><span class="cab-tarjeta"><h2>Gastos</h2></span><span class="flecha-tarjeta" aria-hidden="true"></span></summary>
       <div class="contenido">
       <p class="nota">Lo que cuesta cada plan del itinerario, <b>por persona</b>. Los restaurantes y bares van en rango. Los taxis, repartidos entre los que vayan en cada coche (dos coches para siete). No incluye vuelos ni alojamiento.</p>
       <div id="gastos"></div>
@@ -135,7 +135,7 @@
     </details>
 
     <details class="tarjeta" id="t-saber">
-      <summary><span class="ico-tarjeta" aria-hidden="true">💡</span><span class="cab-tarjeta"><h2>Bueno saber</h2></span><span class="flecha-tarjeta" aria-hidden="true"></span></summary>
+      <summary><span class="ico-tarjeta" data-ico="idea" aria-hidden="true"></span><span class="cab-tarjeta"><h2>Bueno saber</h2></span><span class="flecha-tarjeta" aria-hidden="true"></span></summary>
       <div class="contenido">
       <ul class="consejos">
         <li><b>Moneda:</b> Bulgaria usa el euro desde el 1 de enero de 2026. Llevad algo de efectivo para bares pequeños y puestos; propina habitual, en torno al 10 %.</li>
@@ -148,8 +148,9 @@
     </details>
   </main>
 
-  <script src="../comun/comun.js?v=202612010045"></script>
-  <script src="js/datos.js?v=202612010045"></script>
-  <script src="js/aterrizando.js?v=202612010045"></script>
+  <script src="../comun/comun.js?v=202612010128"></script>
+  <script src="../comun/iconos.js?v=202612010128"></script>
+  <script src="js/datos.js?v=202612010128"></script>
+  <script src="js/aterrizando.js?v=202612010128"></script>
 </body>
 </html>

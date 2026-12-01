@@ -8,14 +8,14 @@
   <meta name="theme-color" content="#a8322a">
   <meta name="description" content="WayFar · Sofía, Bulgaria: el viaje, los lugares, dónde comer y la historia de la ciudad.">
   <title>WayFar · Sofía</title>
-  <link rel="icon" href="comun/wayfar.svg?v=202612010045" type="image/svg+xml">
+  <link rel="icon" href="comun/wayfar.svg?v=202612010128" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap">
   <script>
     // Recarga si el navegador tiene un portal antiguo en caché (version.txt cambia en cada publicación)
     (function () {
-      var VERSION = '?v=202612010045'.slice(3);
+      var VERSION = '?v=202612010128'.slice(3);
       if (location.protocol.indexOf('http') !== 0) return;
       fetch('version.txt', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
         v = (v || '').trim();
@@ -61,6 +61,7 @@
     .cuenta strong { display: block; font-family: var(--titulo); font-size: 28px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
     .cuenta span { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; opacity: .85; }
     .nombre-form { display: flex; gap: 6px; justify-content: center; margin: 6px 0 4px; }
+    .nombre-form[hidden], .cambiar[hidden] { display: none; }
     .nombre-form input { width: 190px; padding: 10px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.6); background: rgba(255,250,241,.95); font: inherit; color: var(--tinta); }
     .nombre-form button, .cambiar { border: 0; border-radius: 999px; padding: 10px 16px; background: var(--carmesi); color: #fff; font-weight: 600; cursor: pointer; }
     .cambiar { background: none; padding: 4px 8px; font-size: 12px; font-weight: 500; color: rgba(255,250,241,.85); text-decoration: underline; margin-top: 8px; }
@@ -72,12 +73,12 @@
     .prep ul { list-style: none; margin: 0; padding: 0; }
     .prep li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 11px 0; border-top: 1px solid var(--linea); line-height: 1.5; font-size: 14.5px; color: #3a3e45; }
     .prep li:first-child { border-top: 0; }
-    .prep li .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #efe7d8; font-size: 18px; }
+    .prep li .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #efe7d8; color: var(--carmesi); }
     .prep li b { color: var(--tinta); font-weight: 600; }
     .dias { display: flex; gap: 5px; margin-top: 8px; }
     .dias div { flex: 1; min-width: 0; text-align: center; background: #fff; border: 1px solid var(--linea); border-radius: 10px; padding: 6px 2px; font-size: 11.5px; line-height: 1.35; }
     .dias b { display: block; font-size: 13px; }
-    .dias strong { display: block; font-size: 18px; line-height: 1.3; }
+    .dias strong { display: grid; place-items: center; height: 30px; }
     .dias small { color: var(--suave); }
     /* Apps: líneas que se despliegan */
     .apps { overflow: hidden; }
@@ -137,10 +138,10 @@
     <section class="bloque prep" aria-labelledby="t-prep">
       <h2 class="sec" id="t-prep">Antes de salir</h2>
       <ul>
-        <li><span class="ic" aria-hidden="true">🧥</span><span><b>Ropa de abrigo y calzado cómodo.</b> En diciembre Sofía ronda los cero grados y puede nevar; caminaréis muchos kilómetros sobre adoquines.</span></li>
-        <li><span class="ic" aria-hidden="true">🌤</span><span><b>El tiempo en Sofía</b> durante el viaje:<span class="dias" id="dias"><small>Cargando previsión…</small></span></span></li>
-        <li><span class="ic" aria-hidden="true">✈️</span><span><b>Aeropuerto con dos horas de margen.</b> El vuelo FR6410 sale el viernes 4 a las 16:50 de la <b>Terminal 1</b> de Madrid-Barajas: estad allí a las 14:50. La vuelta, el martes 8 a las 17:25 desde la Terminal 2 de Sofía.</span></li>
-        <li><span class="ic" aria-hidden="true">💶</span><span><b>No hace falta cambiar moneda.</b> Bulgaria usa el euro desde el 1 de enero de 2026. Llevad algo de efectivo para bares pequeños y puestos; la tarjeta se acepta casi en todas partes.</span></li>
+        <li><span class="ic" data-ico="abrigo" aria-hidden="true"></span><span><b>Ropa de abrigo y calzado cómodo.</b> En diciembre Sofía ronda los cero grados y puede nevar; caminaréis muchos kilómetros sobre adoquines.</span></li>
+        <li><span class="ic" data-ico="tiempo" aria-hidden="true"></span><span><b>El tiempo en Sofía</b> durante el viaje:<span class="dias" id="dias"><small>Cargando previsión…</small></span></span></li>
+        <li><span class="ic" data-ico="avion" aria-hidden="true"></span><span><b>Aeropuerto con dos horas de margen.</b> El vuelo FR6410 sale el viernes 4 a las 16:50 de la <b>Terminal 1</b> de Madrid-Barajas: estad allí a las 14:50. La vuelta, el martes 8 a las 17:25 desde la Terminal 2 de Sofía.</span></li>
+        <li><span class="ic" data-ico="euro" aria-hidden="true"></span><span><b>No hace falta cambiar moneda.</b> Bulgaria usa el euro desde el 1 de enero de 2026. Llevad algo de efectivo para bares pequeños y puestos; la tarjeta se acepta casi en todas partes.</span></li>
       </ul>
     </section>
 
@@ -202,7 +203,7 @@
           </div>
         </div></div>
       </div>
-      <div class="app" data-app="comer" style="--app:#7a1f19">
+      <div class="app" data-app="comer" style="--app:#b07a1e">
         <button class="linea" type="button" aria-expanded="false">
           <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3v5.5a3 3 0 0 0 6 0V3M8.5 3v5.5M8.5 11.5V21M18 21V3c-2.3 1.3-3.5 4.2-3.5 7.8 0 2 1.4 3 3.5 3"/></g></svg></span>
           <span class="tx"><strong>Comer en Sofía</strong><small>Dónde comer y qué pedir</small></span>
@@ -258,7 +259,7 @@
           </div>
         </div></div>
       </div>
-      <div class="app" data-app="aterrizando" style="--app:#2f5d7c">
+      <div class="app" data-app="aterrizando" style="--app:#4b5563">
         <button class="linea" type="button" aria-expanded="false">
           <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0v5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z" fill="#fff"/></svg></span>
           <span class="tx"><strong>Aterrizamos</strong><small>Vuelos, traslado, casa y gastos</small></span>
@@ -284,7 +285,7 @@
         </div></div>
       </div>
     </section>
-    <p class="pista">Toca una línea para ver qué contiene; tócala otra vez para entrar.</p>
+    <p class="pista">Toca una línea para ver qué contiene y pulsa «Entrar» para abrir la app.</p>
   </main>
 
   <footer>
@@ -293,6 +294,7 @@
     Tiempo: Open-Meteo · Imágenes: Esri, Maxar, Earthstar Geographics · Mapas: © OpenStreetMap contributors<br>Foto de cabecera: Catedral de Alejandro Nevski, <a href="https://commons.wikimedia.org/wiki/File:AlexanderNevskyCathedral-Sofia-6.jpg" target="_blank" rel="noopener">MrPanyGoff, Wikimedia Commons</a> (CC BY-SA)
   </footer>
 
+  <script src="comun/iconos.js?v=202612010128"></script>
   <script>
   (function () {
     var $ = function (id) { return document.getElementById(id); };
@@ -335,6 +337,7 @@
       }
     }
     pintarSaludo(); tic(); setInterval(tic, 1000);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ico]'), function (e) { e.innerHTML = WayFarIconos.svg(e.dataset.ico, 20); });
 
     /* ---------- tiempo en Sofía (Open-Meteo) ---------- */
     var ICO = function (c) { return c <= 1 ? '☀️' : c <= 3 ? '⛅' : c <= 48 ? '🌫' : c <= 67 ? '🌧' : c <= 77 ? '❄️' : c <= 82 ? '🌦' : c <= 86 ? '🌨' : '⛈'; };
@@ -345,7 +348,7 @@
         var d = j.daily;
         $('dias').innerHTML = d.time.map(function (f, i) {
           var dt = new Date(f + 'T12:00:00');
-          return '<div><small>' + DIAS[dt.getDay()] + ' ' + dt.getDate() + '</small><strong>' + ICO(d.weather_code[i]) + '</strong>' +
+          return '<div><small>' + DIAS[dt.getDay()] + ' ' + dt.getDate() + '</small><strong>' + WayFarIconos.tiempo(d.weather_code[i], 26) + '</strong>' +
             '<b>' + Math.round(d.temperature_2m_max[i]) + '°</b>' + Math.round(d.temperature_2m_min[i]) + '°</div>';
         }).join('') + (real ? '' : '<small style="align-self:center;padding:0 4px">Aún sin previsión para el viaje: estos son los próximos días.</small>');
       };
@@ -373,7 +376,7 @@
     Array.prototype.forEach.call(apps, function (app) {
       var linea = app.querySelector('.linea');
       linea.addEventListener('click', function () {
-        if (app.classList.contains('abierta')) { entrar(app); return; }
+        if (app.classList.contains('abierta')) { app.classList.remove('abierta'); linea.setAttribute('aria-expanded', 'false'); return; }
         Array.prototype.forEach.call(apps, function (o) { o.classList.remove('abierta'); o.querySelector('.linea').setAttribute('aria-expanded', 'false'); });
         app.classList.add('abierta'); linea.setAttribute('aria-expanded', 'true');
       });

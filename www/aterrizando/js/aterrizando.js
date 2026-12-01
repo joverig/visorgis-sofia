@@ -59,8 +59,8 @@
   const S = ol.style, cache = {};
   function estilo(f) {
     const s = f.get('s');
-    if (!s) return new S.Style({ image: new S.Circle({ radius: 13, fill: new S.Fill({ color: '#22262c' }), stroke: new S.Stroke({ color: '#e0b04a', width: 3 }) }),
-      text: new S.Text({ text: '⌂', font: '700 15px sans-serif', fill: new S.Fill({ color: '#fff' }) }), zIndex: 50 });
+    if (!s) return cache.casa || (cache.casa = new S.Style({ zIndex: 50, image: new S.Icon({ width: 30, height: 30, src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="-4 -4 32 32"><circle cx="12" cy="12" r="14.5" fill="#22262c" stroke="#e0b04a" stroke-width="3"/><g style="color:#fff" transform="translate(3 3) scale(.75)">' + WayFarIconos.svg('casa', 24) + '</g></svg>') }) }));
     const oculto = filtro.t && filtro.t !== s.tipo;
     const k = s.tipo + oculto + (f.get('sel') ? 1 : 0);
     if (!cache[k]) {
@@ -134,7 +134,7 @@
         titulo = 'Todavía es pronto para la previsión del viaje (se publica unos 16 días antes). Mientras, así están los próximos días en Sofía:';
       }
       const d = j.daily;
-      cont.innerHTML = (titulo ? '<p class="nota">' + titulo + '</p>' : '') + '<p class="leyenda-tiempo">💧 Probabilidad de lluvia (❄ de nieve) · La barra va de la mínima a la máxima del día</p><ul class="dias-tiempo"></ul>';
+      cont.innerHTML = (titulo ? '<p class="nota">' + titulo + '</p>' : '') + '<p class="leyenda-tiempo">Probabilidad de lluvia o nieve · La barra va de la mínima a la máxima del día</p><ul class="dias-tiempo"></ul>';
       const fila = cont.querySelector('.dias-tiempo');
       const NOMBRES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
       const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
@@ -151,9 +151,9 @@
           '<div class="temps"><span class="t-max"></span><span class="barra-t"><i></i></span><span class="t-min"></span></div>';
         li.querySelector('.dn').textContent = NOMBRES[f.getDay()];
         li.querySelector('.fecha b').textContent = f.getDate() + ' ' + MESES[f.getMonth()];
-        li.querySelector('.ico').textContent = ico;
+        li.querySelector('.ico').innerHTML = WayFarIconos.tiempo(d.weather_code[i], 30);
         li.querySelector('.txt').textContent = txt;
-        li.querySelector('.lluvia').textContent = p == null ? '' : p < 10 ? 'Sin ' + (nieve ? 'nieve' : 'lluvia') : (nieve ? '❄ ' : '💧 ') + p + ' %';
+        li.querySelector('.lluvia').textContent = p == null ? '' : p < 10 ? 'Sin ' + (nieve ? 'nieve' : 'lluvia') : (nieve ? 'Nieve ' : 'Lluvia ') + p + ' %';
         li.querySelector('.t-max').innerHTML = '<small>Máx.</small> ' + max + '°';
         li.querySelector('.t-min').innerHTML = '<small>Mín.</small> ' + min + '°';
         const barra = li.querySelector('.barra-t i');
@@ -200,3 +200,4 @@
     if (tc.open) preparar();
   });
 })();
+document.querySelectorAll('.ico-tarjeta[data-ico]').forEach((e) => { e.innerHTML = WayFarIconos.svg(e.dataset.ico, 22); });
