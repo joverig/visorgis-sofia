@@ -30,7 +30,7 @@ def escribir(f, datos):
 def osrm(perfil, a, b):
     url = 'https://routing.openstreetmap.de/routed-%s/route/v1/driving/%.5f,%.5f;%.5f,%.5f?overview=full&geometries=geojson' % (
         perfil, a[0], a[1], b[0], b[1])
-    req = urllib.request.Request(url, headers={'User-Agent': 'visorgis-sofia (recalcular rutas)'})
+    req = urllib.request.Request(url, headers={'User-Agent': 'wayfar-sofia (recalcular rutas)'})
     for intento in range(3):
         try:
             d = json.load(urllib.request.urlopen(req, timeout=30))

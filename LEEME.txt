@@ -39,5 +39,5 @@ Cache del navegador
   Al publicar, cambiar el numero de www\version.txt y los VERSION / ?v= de cada index.html.
 
 Publicacion (GitHub Pages)
-  Repositorio: https://github.com/joverig/visorgis-sofia (main = proyecto, gh-pages = copia de www\)
-  Web:         https://joverig.github.io/visorgis-sofia/
+  Repositorio: https://github.com/joverig/wayfar-sofia (main = proyecto, gh-pages = copia de www\)
+  Web:         https://joverig.github.io/wayfar-sofia/

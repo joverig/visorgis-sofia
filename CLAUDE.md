@@ -1,7 +1,7 @@
 # VisorGIS Sofía · guía para Claude
 
 Web estática (OpenLayers 10.5, sin build) para un viaje de 7 personas a Sofía del 4 al 8 de diciembre de 2026.
-Publicada en GitHub Pages: https://joverig.github.io/visorgis-sofia/ (repo `joverig/visorgis-sofia`).
+Publicada en GitHub Pages: https://joverig.github.io/wayfar-sofia/ (repo `joverig/wayfar-sofia`).
 Idioma: todo en español. Diseño pensado primero para móvil.
 Nombre de la app: **WayFar** (logo SVG «W» de camino con punto dorado; icono en `www/comun/wayfar.svg`). Tipografía: Fraunces (títulos) + Inter (texto).
 Portal (`www/index.html`): saludo con el nombre guardado solo en el móvil (`localStorage` `wayfar-nombre`, nunca nombres en el código), cuenta atrás al vuelo FR6410 (4 dic 16:50 Madrid, T1), preparativos, tiempo de Open-Meteo y las apps como líneas desplegables (1.er toque despliega, 2.º entra con cortinilla). Orden: Itinerario, Explora, Comer, Descubre Sofía (`en-el-tiempo/`), Aterrizamos (`aterrizando/`).
@@ -41,7 +41,7 @@ Explora se edita directamente en sus geojson (su generador `gen_todo.py` apunta 
 ## Entornos (un solo repo, dos ramas)
 | Entorno | Carpeta | Rama | Repo / web |
 |---|---|---|---|
-| App real | `C:\Trabajo\VisorGISSofia` | `main` | `origin` = joverig/visorgis-sofia → https://joverig.github.io/visorgis-sofia/ |
+| App real | `C:\Trabajo\VisorGISSofia` | `main` | `origin` = joverig/wayfar-sofia → https://joverig.github.io/wayfar-sofia/ |
 | Demo atemporal | `C:\Trabajo\WayFar-demo` (worktree) | `demo` | `demo` = joverig/wayfar-demo → https://joverig.github.io/wayfar-demo/ |
 - El usuario indica el entorno: «Real:», «Demo:», «Ambas:» (sin indicar = Real).
 - Diseño y funcionalidad SIEMPRE en `main`. La demo solo cambia su configuración: `www/comun/viaje.js` (saludo, despegue, tiempo, claves, vuelos, alojamiento, textos `data-viaje`) y `herramientas/itinerario/config_viaje.json` (títulos «Día N» y reemplazos de texto). Esos archivos y el itinerario generado tienen `merge=ours` en la rama demo.

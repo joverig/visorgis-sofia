@@ -1,5 +1,5 @@
 # Publica WayFar. Sirve para los dos entornos y detecta cuál es por la rama de la carpeta:
-#   rama main -> app real  -> repo origin (joverig/visorgis-sofia) -> https://joverig.github.io/visorgis-sofia/
+#   rama main -> app real  -> repo origin (joverig/wayfar-sofia) -> https://joverig.github.io/wayfar-sofia/
 #   rama demo -> demo      -> repo demo   (joverig/wayfar-demo)    -> https://joverig.github.io/wayfar-demo/
 #  1. Sube la version (AAAAMMDDhhmm) en www\version.txt y en los ?v= de los html de www
 #  2. Commit y push de la rama a la rama main del repo de su entorno
@@ -24,7 +24,7 @@ if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw 'No se encuent
 if (-not (Test-Path '.git')) { throw 'Esta carpeta no es un repositorio git.' }
 $rama = (& git.exe symbolic-ref --short HEAD).Trim()   # funciona aunque la rama aun no tenga commits
 $ENTORNOS = @{
-    'main' = @{ Remoto = 'origin'; Nombre = 'APP REAL'; Web = 'https://joverig.github.io/visorgis-sofia/' }
+    'main' = @{ Remoto = 'origin'; Nombre = 'APP REAL'; Web = 'https://joverig.github.io/wayfar-sofia/' }
     'demo' = @{ Remoto = 'demo';   Nombre = 'DEMO';     Web = 'https://joverig.github.io/wayfar-demo/' }
 }
 if (-not $ENTORNOS.ContainsKey($rama)) { throw "Estas en la rama '$rama': solo se publica desde main (app real) o demo." }

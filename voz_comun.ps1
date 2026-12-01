@@ -46,7 +46,7 @@ function Ssml([string]$voz, [string]$texto, [string]$estilo, [string]$rate, [str
 }
 function Sintetizar($cfg, [string]$ssml, [string]$destino) {
     $url = "https://$($cfg.region).tts.speech.microsoft.com/cognitiveservices/v1"
-    $h = @{ 'Ocp-Apim-Subscription-Key' = $cfg.clave; 'X-Microsoft-OutputFormat' = 'audio-24khz-96kbitrate-mono-mp3'; 'User-Agent' = 'visorgis-sofia' }
+    $h = @{ 'Ocp-Apim-Subscription-Key' = $cfg.clave; 'X-Microsoft-OutputFormat' = 'audio-24khz-96kbitrate-mono-mp3'; 'User-Agent' = 'wayfar-sofia' }
     Invoke-WebRequest -Uri $url -Method Post -Headers $h -ContentType 'application/ssml+xml; charset=utf-8' -Body ([System.Text.Encoding]::UTF8.GetBytes($ssml)) -OutFile $destino -UseBasicParsing | Out-Null
 }
 function Voces($cfg) {

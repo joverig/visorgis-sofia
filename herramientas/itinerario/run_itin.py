@@ -38,7 +38,7 @@ nuevas = []
 def ruta(pts, perfil):
     # Pide la ruta a OSRM (routing.openstreetmap.de) y devuelve [distancia m, duración s, polilínea]
     url = 'https://routing.openstreetmap.de/routed-%s/route/v1/driving/%s?overview=full' % (perfil, ';'.join('%.5f,%.5f' % tuple(c) for c in pts))
-    req = urllib.request.Request(url, headers={'User-Agent': 'visorgis-sofia/1.0'})
+    req = urllib.request.Request(url, headers={'User-Agent': 'wayfar-sofia/1.0'})
     d = json.load(urllib.request.urlopen(req, timeout=30)); time.sleep(0.5)
     r0 = d['routes'][0]; print('  ruta nueva', perfil, round(r0['distance']), 'm')
     return [round(r0['distance']), round(r0['duration']), r0['geometry']]
